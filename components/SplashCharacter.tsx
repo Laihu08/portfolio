@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { asset } from '@/lib/asset'
+import { supportsAlphaWebm } from '@/lib/alphaVideo'
 
 // The 2D character that leans on the "R" of the splash name.
 // Clip geometry (from ~/portfolio-character/meta.json): a 1024×1024 canvas in which
@@ -41,12 +42,6 @@ function measureR(h1: HTMLElement): Box | null {
   }
 }
 
-// Safari can't draw VP9 alpha (it would show a black box), so it gets the animated WebP.
-function isSafari() {
-  const ua = navigator.userAgent
-  return /safari/i.test(ua) && !/chrome|chromium|crios|android|edg/i.test(ua)
-}
-
 export function SplashCharacter({ nameRef }: { nameRef: RefObject<HTMLHeadingElement | null> }) {
   const [box, setBox] = useState<Box | null>(null)
   const [mode, setMode] = useState<'video' | 'webp' | 'still' | null>(null)
@@ -56,7 +51,7 @@ export function SplashCharacter({ nameRef }: { nameRef: RefObject<HTMLHeadingEle
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMode(reduce ? 'still' : isSafari() ? 'webp' : 'video')
+    setMode(reduce ? 'still' : supportsAlphaWebm() ? 'video' : 'webp')
 
     const update = () => {
       if (nameRef.current) setBox(measureR(nameRef.current))

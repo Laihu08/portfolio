@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { asset } from '@/lib/asset'
+import { supportsAlphaWebm } from '@/lib/alphaVideo'
 
 // Small animated character that sits on a section title's baseline, right of the text.
 // Clips come from ~/portfolio-character/sections/<slug>/ (512×512 canvas, character's
@@ -24,11 +25,6 @@ const BBOX: Record<string, { x: number; h: number }> = {
   contact: { x: 201, h: 450 },
 }
 
-function isSafari() {
-  const ua = navigator.userAgent
-  return /safari/i.test(ua) && !/chrome|chromium|crios|android|edg/i.test(ua)
-}
-
 export function SectionMascot({ slug }: { slug: keyof typeof BBOX }) {
   const bbox = BBOX[slug]
   const heightEm = ((1.8 * CAP) / bbox.h) * CANVAS
@@ -41,7 +37,7 @@ export function SectionMascot({ slug }: { slug: keyof typeof BBOX }) {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMode(reduce ? 'still' : isSafari() ? 'webp' : 'video')
+    setMode(reduce ? 'still' : supportsAlphaWebm() ? 'video' : 'webp')
     if (reduce) return
 
     const el = boxRef.current
