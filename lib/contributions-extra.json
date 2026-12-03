@@ -1091,5 +1091,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "InvokeAI",
+    "repoUrl": "https://github.com/invoke-ai/InvokeAI",
+    "stars": 29227,
+    "logo": "https://raw.githubusercontent.com/invoke-ai/InvokeAI/main/docs/src/assets/v7-logo.webp",
+    "banner": "https://raw.githubusercontent.com/invoke-ai/InvokeAI/main/docs/src/content/docs/assets/splash-banner.png",
+    "bannerAlt": "InvokeAI official documentation banner",
+    "pr": 10469,
+    "label": "Catch risky changes during review",
+    "diagramTitle": "Check version steps and protected files",
+    "flow": [
+      "Change a\nversion step",
+      "Run the\nsafety tests",
+      "Catch a\nbroken rule"
+    ],
+    "footNote": "Checks run when the relevant files change",
+    "title": "Catch broken version steps before they ship",
+    "summary": "I added tests that catch broken version steps and changes to the list of files excluded from automatic formatting.",
+    "cvLine": "Added structural pytest checks for Redux state migration continuity and vendored-file formatting exclusions, with CI triggers for the source files; validated by 217 passing related tests",
+    "skills": [
+      "Python",
+      "pytest",
+      "TypeScript",
+      "GitHub Actions"
+    ],
+    "story": {
+      "title": "Guard state updates and vendored files",
+      "lead": "Two project rules could change without a test alerting maintainers: the order of saved-state updates and the files excluded from automatic formatting.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "Two version steps could start from the same version, leaving one unused. The formatting exclusions for five vendored files could also expand without a test catching it."
+        },
+        {
+          "heading": "My fix",
+          "text": "I added tests that read the version steps and formatting exclusions, checking that each version advances in order and that exactly the five named vendored files are excluded. Changes to the relevant source files now trigger the Python test workflow."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The new tests passed, and deliberate breaks caused them to fail. A review run of related tests had 217 passing tests, 4 skipped and 1 deselected. The updated workflow has not yet run in CI."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #10469",
+          "url": "https://github.com/invoke-ai/InvokeAI/pull/10469"
+        },
+        {
+          "label": "Related issue #9628",
+          "url": "https://github.com/invoke-ai/InvokeAI/issues/9628"
+        }
+      ]
+    }
   }
 ]
