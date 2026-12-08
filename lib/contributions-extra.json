@@ -1199,5 +1199,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "DeepTutor",
+    "repoUrl": "https://github.com/HKUDS/DeepTutor",
+    "stars": 66452,
+    "logo": "https://raw.githubusercontent.com/HKUDS/DeepTutor/main/web/public/logo.png",
+    "banner": "https://raw.githubusercontent.com/HKUDS/DeepTutor/main/web/public/banner.png",
+    "bannerAlt": "DeepTutor's official repository banner",
+    "pr": 3376,
+    "label": "Keep knowledge base setup responsive",
+    "diagramTitle": "Run discovery work without freezing other requests",
+    "flow": [
+      "Open Create\nKnowledge Base",
+      "Run discovery\nin a worker",
+      "Keep health\nchecks responsive"
+    ],
+    "footNote": "Other requests can run while discovery waits for files or imports",
+    "title": "Kept knowledge base setup from blocking the server",
+    "summary": "I moved knowledge base discovery work into worker threads so the server can answer other requests while it reads model settings and checks available engines.",
+    "cvLine": "Moved four knowledge base discovery endpoints' blocking catalog reads and dependency imports to worker threads, preserving request scope and event loop responsiveness; validated with 233 passing tests and four regression cases",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "Asyncio",
+      "pytest"
+    ],
+    "story": {
+      "title": "Keep the server responsive while setting up a knowledge base",
+      "lead": "Opening the Create Knowledge Base dialog asks the server which engines and models are available. Some of those checks can pause while reading settings or loading a package.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "Four discovery requests ran file reads and package checks directly on the server's event loop. A model catalog read can wait on a file lock, so other requests, including health checks, could not run during that wait."
+        },
+        {
+          "heading": "My fix",
+          "text": "I moved those four discovery operations to worker threads and kept the current request's user and workspace context available inside each worker."
+        },
+        {
+          "heading": "The outcome",
+          "text": "A regression test showed all four requests leave the event loop responsive while discovery is blocked. The focused test run passed 233 tests with 14 optional LightRAG tests skipped. The reported Windows desktop freeze was not reproduced locally."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #3376",
+          "url": "https://github.com/HKUDS/DeepTutor/pull/3376"
+        },
+        {
+          "label": "Related issue #3374",
+          "url": "https://github.com/HKUDS/DeepTutor/issues/3374"
+        }
+      ]
+    }
   }
 ]
