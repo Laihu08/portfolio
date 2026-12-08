@@ -503,9 +503,41 @@ export interface ProjectEntry {
   summary: string
   tags: string[]
   url?: string
+  releaseUrl?: string
+  demoUrl?: string
 }
 
 export const PROJECTS: ProjectEntry[] = [
+  {
+    title: 'ProofPR',
+    kind: 'ProofPR',
+    mark: 'Open source',
+    label: 'Give reviewers test evidence they can check',
+    diagramTitle: 'One test: failing before, passing after',
+    flow: ['Baseline\nJUnit report', 'Candidate\nJUnit report', 'Reviewable\nevidence'],
+    footNote: 'Offline CLI · MIT',
+    summary:
+      'Compares paired JUnit reports and turns a functional regression into a concise Markdown or JSON summary. Validated on a public Headroom bug fix using the same test before and after.',
+    tags: ['Python', 'JUnit XML', 'GitHub Actions', 'Agent Skills'],
+    url: 'https://github.com/Laihu08/ProofPR',
+    releaseUrl: 'https://github.com/Laihu08/ProofPR/releases/tag/v0.2.1',
+    demoUrl: 'https://github.com/Laihu08/ProofPR#try-the-demo',
+  },
+  {
+    title: 'Retake',
+    kind: 'Retake',
+    mark: 'Open source',
+    label: 'Recover useful work when an agent goes off track',
+    diagramTitle: 'Pick a checkpoint without overwriting your branch',
+    flow: ['Inspect\nsession', 'Compare\ncheckpoints', 'Recover\nin a worktree'],
+    footNote: 'Local Git workflow · MIT',
+    summary:
+      'Inspects Claude Code and Codex sessions and recovers an opt-in checkpoint into a separate Git worktree. The original checkout stays intact, and recorded commands are never replayed.',
+    tags: ['Python', 'Git worktrees', 'SQLite', 'Optional Ollama'],
+    url: 'https://github.com/Laihu08/retake',
+    releaseUrl: 'https://github.com/Laihu08/retake/releases/tag/v0.1.0',
+    demoUrl: 'https://github.com/Laihu08/retake/blob/main/docs/demo.md',
+  },
   {
     title: 'LLM Multi-Agent Planning System',
     kind: 'Personal / Research Project',

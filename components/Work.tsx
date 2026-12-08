@@ -303,11 +303,23 @@ function ProjectCard({ p, detailsOpen }: { p: ProjectEntry; detailsOpen: boolean
         <h3>{p.title}</h3>
         <p>{p.summary}</p>
         <Skills label="Technologies" items={p.tags} />
-        {p.url && (
+        {(p.url || p.demoUrl || p.releaseUrl) && (
           <div className="oss-actions">
-            <a className="oss-link" href={p.url} {...external}>
-              View on GitHub <span aria-hidden="true">↗</span>
-            </a>
+            {p.url && (
+              <a className="oss-link" href={p.url} {...external} aria-label={`View ${p.title} on GitHub`}>
+                View on GitHub <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {p.demoUrl && (
+              <a className="oss-link" href={p.demoUrl} {...external} aria-label={`See the ${p.title} demo`}>
+                See the demo <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {p.releaseUrl && (
+              <a className="oss-link" href={p.releaseUrl} {...external} aria-label={`Download the ${p.title} release`}>
+                Download release <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
         )}
       </Details>
