@@ -505,12 +505,18 @@ export interface ProjectEntry {
   url?: string
   releaseUrl?: string
   demoUrl?: string
+  artwork?: { banner: string; logo: string; alt: string }
 }
 
 export const PROJECTS: ProjectEntry[] = [
   {
     title: 'ProofPR',
     kind: 'ProofPR',
+    artwork: {
+      banner: '/project-art/proofpr-banner.webp',
+      logo: '/project-art/proofpr-logo.webp',
+      alt: 'ProofPR banner: a failed test becomes a passing test.',
+    },
     mark: 'Open source',
     label: 'Give reviewers test evidence they can check',
     diagramTitle: 'One test: failing before, passing after',
@@ -526,6 +532,11 @@ export const PROJECTS: ProjectEntry[] = [
   {
     title: 'Retake',
     kind: 'Retake',
+    artwork: {
+      banner: '/project-art/retake-banner.webp',
+      logo: '/project-art/retake-logo.webp',
+      alt: 'Retake banner: a recovery path branches from a checkpoint without changing the original timeline.',
+    },
     mark: 'Open source',
     label: 'Recover useful work when an agent goes off track',
     diagramTitle: 'Pick a checkpoint without overwriting your branch',

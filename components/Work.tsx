@@ -1,9 +1,10 @@
 'use client'
 
-/* eslint-disable @next/next/no-img-element -- remote GitHub repo artwork, shown as-is */
+/* eslint-disable @next/next/no-img-element -- fixed-size contribution and project artwork for static export */
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { CONTRIBUTIONS, PROJECTS, type ContributionEntry, type ProjectEntry } from '@/lib/data'
+import { asset } from '@/lib/asset'
 import { Reveal } from './Reveal'
 import { SectionMascot } from './SectionMascot'
 
@@ -278,15 +279,29 @@ function ContributionCard({
 function ProjectCard({ p, detailsOpen }: { p: ProjectEntry; detailsOpen: boolean }) {
   return (
     <article className="oss-card">
-      <div className="oss-art">
+      <div className={p.artwork ? 'oss-art oss-project-art' : 'oss-art'}>
         <span className="oss-art-label">{p.label}</span>
         <div className="oss-diagram">
           <div className="oss-diagram-top">
             <div className="oss-repo">
+              {p.artwork && (
+                <img className="oss-project-logo" src={asset(p.artwork.logo)} alt="" width={36} height={36} loading="lazy" decoding="async" />
+              )}
               <span>{p.kind}</span>
             </div>
             <span className="oss-mark">{p.mark}</span>
           </div>
+          {p.artwork && (
+            <img
+              className="oss-project-banner"
+              src={asset(p.artwork.banner)}
+              alt={p.artwork.alt}
+              width={960}
+              height={320}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <p className="oss-diagram-title">{p.diagramTitle}</p>
           <Flow steps={p.flow} />
           <div className="oss-diagram-foot">
