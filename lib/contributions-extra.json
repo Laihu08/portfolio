@@ -1145,5 +1145,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "NeMo Gym",
+    "repoUrl": "https://github.com/NVIDIA-NeMo/Gym",
+    "stars": 1399,
+    "logo": "https://github.com/NVIDIA-NeMo.png",
+    "banner": "https://raw.githubusercontent.com/NVIDIA-NeMo/Gym/main/fern/assets/images/product_overview.png",
+    "bannerAlt": "NeMo Gym official product overview showing agents, tasks, and scoring",
+    "pr": 7376,
+    "label": "Keep recovery tests reliable under load",
+    "diagramTitle": "Give a slow worker time to finish",
+    "flow": [
+      "Start a\nworker",
+      "Allow time\nto finish",
+      "Verify\nrecovery"
+    ],
+    "footNote": "Deliberate hangs still time out quickly",
+    "title": "Made agent recovery tests reliable on busy workers",
+    "summary": "I adjusted the test deadlines so slow workers can finish while deliberate hangs still fail quickly.",
+    "cvLine": "Adjusted Python subprocess test deadlines to prevent slow startup from masking recovery behavior; validated with 25 passing component tests and 15 delayed-worker cases",
+    "skills": [
+      "Python",
+      "pytest",
+      "Async subprocesses",
+      "Regression testing"
+    ],
+    "story": {
+      "title": "Give slow workers time without hiding hangs",
+      "lead": "The recovery test could fail on a busy CI worker because an ordinary subprocess had only one second to start and finish.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "A one-second deadline applied to every test worker. Under load, normal startup could run past it and make the recovery test fail before it checked the behavior it was meant to test."
+        },
+        {
+          "heading": "My fix",
+          "text": "I gave ordinary test workers 30 seconds, while keeping one second for the deliberately hanging worker. I applied the short deadline after the test saved its configuration, then restored the longer deadline before recovery so both attempts use the same saved answer."
+        },
+        {
+          "heading": "The outcome",
+          "text": "All 25 AgentVista tests passed. A delayed-worker experiment reproduced the original failure before the change, then passed all 15 recovery cases after it. External CI is still pending."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #7376",
+          "url": "https://github.com/NVIDIA-NeMo/Gym/pull/7376"
+        },
+        {
+          "label": "Related issue #7299",
+          "url": "https://github.com/NVIDIA-NeMo/Gym/issues/7299"
+        }
+      ]
+    }
   }
 ]
