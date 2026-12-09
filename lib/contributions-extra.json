@@ -1308,5 +1308,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "DeepEval",
+    "repoUrl": "https://github.com/confident-ai/deepeval",
+    "stars": 20159,
+    "logo": "https://raw.githubusercontent.com/confident-ai/deepeval/main/assets/hero/wordmark-dark.svg",
+    "banner": "https://raw.githubusercontent.com/confident-ai/deepeval/main/docs/media/screenshots/deepeval/inspect-trace-tree.webp",
+    "bannerAlt": "DeepEval official screenshot showing an evaluation trace",
+    "pr": 4037,
+    "label": "Restore cached evaluation results",
+    "diagramTitle": "Keep metric results after a cache hit",
+    "flow": [
+      "Load saved\nresult",
+      "Restore metric\nfields",
+      "Read score\nand details"
+    ],
+    "footNote": "The saved result is available on the metric itself",
+    "title": "Restored metric results after cached evaluations",
+    "summary": "I fixed cached evaluations so the metric itself shows the saved score and details, even when the same metric object is reused.",
+    "cvLine": "Restored metric result state on synchronous disk-cache hits, preventing missing or stale scores; validated with 342 passing evaluation and test-run tests and four regressions",
+    "skills": [
+      "Python",
+      "Evaluation systems",
+      "Caching",
+      "pytest"
+    ],
+    "story": {
+      "title": "Restore metric state from cached evaluation results",
+      "lead": "DeepEval could return a saved evaluation result while leaving its metric object with a missing or stale score.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "When a synchronous evaluation loaded a result from disk cache, the returned data was correct, but the configured metric object did not receive its saved score, reason, success flag, cost, token counts, or logs. Reusing a metric could leave an old score visible."
+        },
+        {
+          "heading": "My fix",
+          "text": "I restored those seven result fields on the metric object when the synchronous path finds a matching cached result. I added four disk-cache regression cases for fresh and reused metrics with zero and passing scores."
+        },
+        {
+          "heading": "The outcome",
+          "text": "All four new cases failed on the old code and pass with the fix. The relevant evaluation and test-run suites passed 342 tests, with 18 tests skipped because they require an API key. Black passed across 2,139 files."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #4037",
+          "url": "https://github.com/confident-ai/deepeval/pull/4037"
+        },
+        {
+          "label": "Related issue #734",
+          "url": "https://github.com/confident-ai/deepeval/issues/734"
+        }
+      ]
+    }
   }
 ]
