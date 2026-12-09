@@ -1253,5 +1253,60 @@
         }
       ]
     }
+  },
+  {
+    "repo": "InvokeAI",
+    "repoUrl": "https://github.com/invoke-ai/InvokeAI",
+    "stars": 29302,
+    "logo": "https://raw.githubusercontent.com/invoke-ai/InvokeAI/main/docs/src/assets/v7-logo.webp",
+    "banner": "https://raw.githubusercontent.com/invoke-ai/InvokeAI/main/docs/src/content/docs/assets/splash-banner.png",
+    "bannerAlt": "InvokeAI official documentation banner",
+    "pr": 10531,
+    "label": "Choose a usable precision for older graphics cards",
+    "diagramTitle": "Match precision to the graphics card",
+    "flow": [
+      "Check the\ngraphics card",
+      "Choose the\nmatching precision",
+      "Load video\nmodels to match"
+    ],
+    "footNote": "Tests use simulated older hardware; physical older-card inference remains unverified",
+    "title": "Improved precision selection for older graphics cards",
+    "summary": "I made InvokeAI select a usable precision on older NVIDIA cards and aligned video model loading with that choice.",
+    "cvLine": "Selected float16 for pre-Ampere NVIDIA GPUs and aligned Wan transformer loading and cache keys with inference dtype; validated with 1,243 related passing tests and repository-wide Ruff checks",
+    "skills": [
+      "Python",
+      "PyTorch",
+      "GPU inference",
+      "Model loading",
+      "pytest"
+    ],
+    "story": {
+      "title": "Choose the right precision for older graphics cards",
+      "lead": "Older NVIDIA cards could select a precision they do not support natively, slowing image generation and increasing memory use in the reported case.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "The shared precision helper could choose bfloat16 on pre-Ampere NVIDIA cards. The reported Krea-2 run then used a slower attention path and reserved far more memory."
+        },
+        {
+          "heading": "My fix",
+          "text": "I changed precision selection for those cards to float16. I also made the Wan video transformer load at the same precision as its inputs and kept separate cache entries for each precision."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The related suite passed 1,243 tests, with 3 skipped, and repository-wide Ruff checks passed. Simulated older-card tests and a small Wan transformer test passed; physical pre-Ampere inference and image quality were not measured."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #10531",
+          "url": "https://github.com/invoke-ai/InvokeAI/pull/10531"
+        },
+        {
+          "label": "Related issue #10530",
+          "url": "https://github.com/invoke-ai/InvokeAI/issues/10530"
+        }
+      ]
+    }
   }
 ]
