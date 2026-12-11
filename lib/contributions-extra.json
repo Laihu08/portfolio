@@ -1362,5 +1362,61 @@
         }
       ]
     }
+  },
+  {
+    "repo": "OpenLIT",
+    "repoUrl": "https://github.com/openlit/openlit",
+    "stars": 3149,
+    "logo": "https://raw.githubusercontent.com/openlit/.github/main/profile/assets/wide-logo-no-bg.png",
+    "logoWordmark": true,
+    "banner": "https://raw.githubusercontent.com/openlit/openlit/main/docs/images/docs-ui-banner.jpeg",
+    "bannerAlt": "OpenLIT's official dashboard preview with cost, latency and usage charts",
+    "pr": 2242,
+    "label": "Keep startup responsive when databases cannot connect",
+    "diagramTitle": "Prepare databases without delaying startup",
+    "flow": [
+      "Start the\nserver",
+      "Check each\nconnection",
+      "Run setup\nin background"
+    ],
+    "footNote": "Unreachable databases are skipped after a short check",
+    "title": "Kept server startup responsive during database setup",
+    "summary": "I changed OpenLIT so database setup runs in the background and unreachable databases no longer hold up server startup.",
+    "cvLine": "Moved ClickHouse startup migrations into a bounded background worker pool with connection timeouts and concise failure logging; validated with 6,384 passing client tests, lint, and typecheck",
+    "skills": [
+      "TypeScript",
+      "ClickHouse",
+      "Concurrency",
+      "Jest",
+      "Server reliability"
+    ],
+    "story": {
+      "title": "Keep startup responsive during database setup",
+      "lead": "OpenLIT checked every configured ClickHouse database during startup. Slow or unreachable connections could delay the server and fill its logs with repeated errors.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "Startup waited while database migrations ran one after another. An unreachable database could hold the server for a long time and produce an error for each migration."
+        },
+        {
+          "heading": "My fix",
+          "text": "I started the migration pass in the background, checked each connection with a five-second timeout, and ran reachable database migrations with up to eight workers. Unreachable databases now produce one log line."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The server can finish startup before the migration pass completes. Four new regression tests failed on the original code and pass with the change; the full client suite passed 6,384 tests, and lint and typecheck passed."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #2242",
+          "url": "https://github.com/openlit/openlit/pull/2242"
+        },
+        {
+          "label": "Related issue #2237",
+          "url": "https://github.com/openlit/openlit/issues/2237"
+        }
+      ]
+    }
   }
 ]
