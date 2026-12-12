@@ -1418,5 +1418,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "OpenEvolve",
+    "repoUrl": "https://github.com/algorithmicsuperintelligence/openevolve",
+    "stars": 8009,
+    "logo": "https://raw.githubusercontent.com/algorithmicsuperintelligence/openevolve/main/openevolve-logo.png",
+    "banner": "https://raw.githubusercontent.com/algorithmicsuperintelligence/openevolve/main/openevolve-architecture.png",
+    "bannerAlt": "OpenEvolve’s official architecture diagram",
+    "pr": 678,
+    "label": "Keep evolution moving when a worker stalls",
+    "diagramTitle": "Give stalled iterations a time limit",
+    "flow": [
+      "Start an\niteration",
+      "Watch its\nrunning time",
+      "Move on after\na timeout"
+    ],
+    "footNote": "Waiting tasks keep their full time allowance",
+    "title": "Keep evolution running when a worker gets stuck",
+    "summary": "I added a time limit for running worker iterations so one that gets stuck cannot hold up the entire evolution run.",
+    "cvLine": "Added runtime tracking and timeout handling for parallel worker iterations, allowing the controller to replace stalled work; validated with 2 passing targeted tests and comparison against baseline failures",
+    "skills": [
+      "Python",
+      "Concurrent futures",
+      "Timeout handling",
+      "Unit testing"
+    ],
+    "story": {
+      "title": "Move past a stalled worker iteration",
+      "lead": "OpenEvolve runs several iterations in parallel. A worker that never finished could leave the controller waiting indefinitely.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "The controller checked for a finished task before asking for its result with a time limit. That made the timeout path unreachable while a worker was still running."
+        },
+        {
+          "heading": "My fix",
+          "text": "I tracked when each worker task started running and sent tasks past the configured limit through the existing timeout handling. Tasks still waiting in the queue do not use up their time allowance."
+        },
+        {
+          "heading": "The outcome",
+          "text": "Both targeted tests pass, including a test that stalls without the fix. The full test suite has the same two unrelated failures on the original code and on this change. A running worker process cannot be stopped by cancellation, but the controller moves on."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #678",
+          "url": "https://github.com/algorithmicsuperintelligence/openevolve/pull/678"
+        },
+        {
+          "label": "Related issue #676",
+          "url": "https://github.com/algorithmicsuperintelligence/openevolve/issues/676"
+        }
+      ]
+    }
   }
 ]
