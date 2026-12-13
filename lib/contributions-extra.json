@@ -1472,5 +1472,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "Okou",
+    "repoUrl": "https://github.com/okou-ai/okou",
+    "stars": 1167,
+    "logo": "https://raw.githubusercontent.com/okou-ai/okou/main/ios/Okou/Resources/Assets.xcassets/OkouMark.imageset/OkouMark.svg",
+    "banner": "https://raw.githubusercontent.com/okou-ai/okou/main/ios/Widgets/Assets.xcassets/Mascot-working.imageset/Mascot-working@3x.png",
+    "bannerAlt": "Okou working mascot from the official repository",
+    "pr": 56150,
+    "label": "Make empty chats easier to use",
+    "diagramTitle": "Place suggested actions within view",
+    "flow": [
+      "Open an\nempty chat",
+      "See suggested\nactions",
+      "Choose an\naction"
+    ],
+    "footNote": "Less empty space above the cards",
+    "title": "Brought suggested actions into view in empty chats",
+    "summary": "I changed the empty chat layout so suggested actions sit more naturally in the available space.",
+    "cvLine": "Adjusted React and Tailwind grid placement for capability cards in empty chats while preserving the open tray layout; validated with 2,113 passing tests and TypeScript and lint checks",
+    "skills": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vitest"
+    ],
+    "story": {
+      "title": "Make suggested actions easier to find in an empty chat",
+      "lead": "Empty chats could show a large blank area while suggested action cards sat close to the message composer.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "When an empty conversation had no greeting, its layout pushed the suggested action cards toward the message composer, leaving most free space above them on tall screens."
+        },
+        {
+          "heading": "My fix",
+          "text": "I placed the cards in the same centered grid pattern used on the homepage. The open action tray keeps its existing placement."
+        },
+        {
+          "heading": "The outcome",
+          "text": "A static desktop layout comparison showed more balanced space around the cards. The related view test suite passed 2,113 tests; the running app was not checked because it needs service credentials."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #56150",
+          "url": "https://github.com/okou-ai/okou/pull/56150"
+        },
+        {
+          "label": "Related issue #48212",
+          "url": "https://github.com/okou-ai/okou/issues/48212"
+        }
+      ]
+    }
   }
 ]
