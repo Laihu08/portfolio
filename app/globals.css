@@ -237,13 +237,6 @@ html.theme-fade *::after {
   margin-bottom: 28px;
 }
 .oss-head > .section-heading { min-width: 0; }
-.oss-intro {
-  max-width: 760px;
-  margin: -12px 0 28px;
-  color: var(--body);
-  font-size: clamp(15px, 1.5vw, 17px);
-  line-height: 1.7;
-}
 .oss-controls { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; margin-left: auto; }
 .oss-count {
   min-width: 48px;
@@ -555,10 +548,6 @@ html.theme-fade *::after {
 }
 .oss-link span { transition: transform 0.2s ease; }
 .oss-link:hover span { transform: translateX(4px); }
-.oss-link--secondary {
-  border-bottom-color: var(--line);
-  color: var(--mute);
-}
 
 .oss-dialog {
   width: min(600px, calc(100% - 32px));

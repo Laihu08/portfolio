@@ -505,7 +505,6 @@ export interface ProjectEntry {
   url?: string
   releaseUrl?: string
   demoUrl?: string
-  freeUrl?: string
   artwork?: { banner: string; logo: string; alt: string }
 }
 
@@ -528,8 +527,7 @@ export const PROJECTS: ProjectEntry[] = [
     tags: ['Python', 'JUnit XML', 'GitHub Actions', 'Agent Skills'],
     url: 'https://github.com/Laihu08/ProofPR',
     releaseUrl: 'https://github.com/Laihu08/ProofPR/releases/tag/v0.2.1',
-    demoUrl: 'https://github.com/Laihu08/ProofPR/blob/main/docs/headroom-pilot.md',
-    freeUrl: 'https://www.agensi.io/skills/proofpr-junit-test-evidence-for-pull-requests',
+    demoUrl: 'https://github.com/Laihu08/ProofPR#try-the-demo',
   },
   {
     title: 'Retake',
@@ -548,9 +546,8 @@ export const PROJECTS: ProjectEntry[] = [
       'Inspects Claude Code and Codex sessions and recovers an opt-in checkpoint into a separate Git worktree. The original checkout stays intact, and recorded commands are never replayed.',
     tags: ['Python', 'Git worktrees', 'SQLite', 'Optional Ollama'],
     url: 'https://github.com/Laihu08/retake',
-    releaseUrl: 'https://github.com/Laihu08/retake/releases/tag/v0.2.1',
-    demoUrl: 'https://github.com/Laihu08/retake/tree/main/examples/capsulate',
-    freeUrl: 'https://www.agensi.io/skills/retake-recover-ai-coding-work-in-git',
+    releaseUrl: 'https://github.com/Laihu08/retake/releases/tag/v0.1.0',
+    demoUrl: 'https://github.com/Laihu08/retake/blob/main/docs/demo.md',
   },
   {
     title: 'LLM Multi-Agent Planning System',
@@ -699,3 +696,4 @@ export const ACHIEVEMENTS: AchievementEntry[] = [
     logo: '/logos/taiwan-excellence.svg',
   },
 ]
+

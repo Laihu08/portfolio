@@ -95,14 +95,12 @@ const MASCOT: Record<string, 'open-source' | 'projects'> = { 'open-source': 'ope
 function Carousel({
   id,
   title,
-  intro,
   noun,
   count,
   children,
 }: {
   id: string
   title: string
-  intro?: string
   noun: string
   count: number
   children: ReactNode
@@ -130,7 +128,6 @@ function Carousel({
             </button>
           </div>
         </div>
-        {intro && <p className="oss-intro">{intro}</p>}
       </Reveal>
       <div ref={trackRef} className="oss-track" aria-label={title}>
         {children}
@@ -321,52 +318,22 @@ function ProjectCard({ p, detailsOpen }: { p: ProjectEntry; detailsOpen: boolean
         <h3>{p.title}</h3>
         <p>{p.summary}</p>
         <Skills label="Technologies" items={p.tags} />
-        {(p.url || p.demoUrl || p.releaseUrl || p.freeUrl) && (
+        {(p.url || p.demoUrl || p.releaseUrl) && (
           <div className="oss-actions">
-            {p.freeUrl ? (
-              <>
-                {p.demoUrl && (
-                  <a className="oss-link" href={p.demoUrl} {...external} aria-label={`See the ${p.title} demo`}>
-                    Demo <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-                {p.url && (
-                  <a className="oss-link" href={p.url} {...external} aria-label={`View ${p.title} on GitHub`}>
-                    GitHub <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-                <a className="oss-link" href={p.freeUrl} {...external} aria-label={`Try ${p.title} free on Agensi`}>
-                  Try free on Agensi <span aria-hidden="true">↗</span>
-                </a>
-                {p.releaseUrl && (
-                  <a
-                    className="oss-link oss-link--secondary"
-                    href={p.releaseUrl}
-                    {...external}
-                    aria-label={`Download the ${p.title} release`}
-                  >
-                    Release <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-              </>
-            ) : (
-              <>
-                {p.url && (
-                  <a className="oss-link" href={p.url} {...external} aria-label={`View ${p.title} on GitHub`}>
-                    View on GitHub <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-                {p.demoUrl && (
-                  <a className="oss-link" href={p.demoUrl} {...external} aria-label={`See the ${p.title} demo`}>
-                    See the demo <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-                {p.releaseUrl && (
-                  <a className="oss-link" href={p.releaseUrl} {...external} aria-label={`Download the ${p.title} release`}>
-                    Download release <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-              </>
+            {p.url && (
+              <a className="oss-link" href={p.url} {...external} aria-label={`View ${p.title} on GitHub`}>
+                View on GitHub <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {p.demoUrl && (
+              <a className="oss-link" href={p.demoUrl} {...external} aria-label={`See the ${p.title} demo`}>
+                See the demo <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {p.releaseUrl && (
+              <a className="oss-link" href={p.releaseUrl} {...external} aria-label={`Download the ${p.title} release`}>
+                Download release <span aria-hidden="true">↗</span>
+              </a>
             )}
           </div>
         )}
@@ -460,13 +427,7 @@ export function Work() {
         ))}
       </Carousel>
 
-      <Carousel
-        id="work"
-        title="Projects"
-        intro="I built two tools for AI-assisted coding: Retake recovers work when an agent goes off track, and ProofPR shows reviewers what changed in the test results."
-        noun="project"
-        count={PROJECTS.length}
-      >
+      <Carousel id="work" title="Projects" noun="project" count={PROJECTS.length}>
         {PROJECTS.map((p, i) => (
           <div key={p.title} className="oss-slide">
             <Reveal delay={(i % 2) * 70}>
