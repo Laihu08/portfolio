@@ -548,6 +548,10 @@ html.theme-fade *::after {
 }
 .oss-link span { transition: transform 0.2s ease; }
 .oss-link:hover span { transform: translateX(4px); }
+.oss-link--secondary {
+  border-bottom-color: var(--line);
+  color: var(--mute);
+}
 
 .oss-dialog {
   width: min(600px, calc(100% - 32px));
