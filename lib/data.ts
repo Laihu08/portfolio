@@ -505,6 +505,7 @@ export interface ProjectEntry {
   url?: string
   releaseUrl?: string
   demoUrl?: string
+  browserDemoUrl?: string
   freeUrl?: string
   artwork?: { banner: string; logo: string; alt: string }
 }
@@ -528,6 +529,7 @@ export const PROJECTS: ProjectEntry[] = [
     tags: ['Python', 'JUnit XML', 'GitHub Actions', 'Agent Skills'],
     url: 'https://github.com/Laihu08/ProofPR',
     releaseUrl: 'https://github.com/Laihu08/ProofPR/releases/tag/v0.2.1',
+    browserDemoUrl: 'https://laihu08-proofpr.static.hf.space/',
     demoUrl: 'https://github.com/Laihu08/ProofPR/blob/main/docs/headroom-pilot.md',
     freeUrl: 'https://www.agensi.io/skills/proofpr-junit-test-evidence-for-pull-requests',
   },

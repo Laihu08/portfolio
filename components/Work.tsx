@@ -318,13 +318,18 @@ function ProjectCard({ p, detailsOpen }: { p: ProjectEntry; detailsOpen: boolean
         <h3>{p.title}</h3>
         <p>{p.summary}</p>
         <Skills label="Technologies" items={p.tags} />
-        {(p.url || p.demoUrl || p.releaseUrl || p.freeUrl) && (
+        {(p.url || p.demoUrl || p.browserDemoUrl || p.releaseUrl || p.freeUrl) && (
           <div className="oss-actions">
+            {p.browserDemoUrl && (
+              <a className="oss-link" href={p.browserDemoUrl} {...external} aria-label={`Try ${p.title} in your browser`}>
+                Try in browser <span aria-hidden="true">↗</span>
+              </a>
+            )}
             {p.freeUrl ? (
               <>
                 {p.demoUrl && (
                   <a className="oss-link" href={p.demoUrl} {...external} aria-label={`See the ${p.title} demo`}>
-                    Demo <span aria-hidden="true">↗</span>
+                    {p.browserDemoUrl ? 'Case study' : 'Demo'} <span aria-hidden="true">↗</span>
                   </a>
                 )}
                 {p.url && (
