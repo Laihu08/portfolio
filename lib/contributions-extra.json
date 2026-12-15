@@ -1526,5 +1526,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "LocalAI",
+    "repoUrl": "https://github.com/mudler/LocalAI",
+    "stars": 50888,
+    "logo": "https://raw.githubusercontent.com/mudler/LocalAI/master/core/http/static/logo.png",
+    "banner": "https://raw.githubusercontent.com/mudler/LocalAI/master/docs/static/images/readme/hero.jpg",
+    "bannerAlt": "LocalAI official README hero image",
+    "pr": 13887,
+    "label": "Save speech to temporary files",
+    "diagramTitle": "Write speech output with a known format",
+    "flow": [
+      "Generate\\nspeech",
+      "Save as\\nWAV",
+      "Read the\\naudio file"
+    ],
+    "footNote": "Temporary filenames now work",
+    "title": "Fixed speech output saved to temporary files",
+    "summary": "I fixed LocalAI speech output so generated audio can be saved to temporary filenames without a format error.",
+    "cvLine": "Specified WAV output for Fish Speech staging files so SoundFile can save audio to temporary paths; validated with 5 passing Python tests and a runtime import check",
+    "skills": [
+      "Python",
+      "Audio processing",
+      "SoundFile",
+      "Unit testing"
+    ],
+    "story": {
+      "title": "Save generated speech to temporary files",
+      "lead": "Distributed speech workers write audio to temporary paths before returning it, and the previous save step failed when a path ended in .tmp.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "Speech synthesis could finish, but saving the audio failed because SoundFile could not determine a format from a temporary filename."
+        },
+        {
+          "heading": "My fix",
+          "text": "I specified WAV when saving the audio and added a regression test for temporary, extensionless and .wav filenames."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The updated unit target passed 5 Python tests and its runtime import check. The test confirmed the saved audio is WAV for all three filename cases; GPU inference was not run."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #13887",
+          "url": "https://github.com/mudler/LocalAI/pull/13887"
+        },
+        {
+          "label": "Related issue #11579",
+          "url": "https://github.com/mudler/LocalAI/issues/11579"
+        }
+      ]
+    }
   }
 ]
