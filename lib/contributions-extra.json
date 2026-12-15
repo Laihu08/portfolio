@@ -1580,5 +1580,60 @@
         }
       ]
     }
+  },
+  {
+    "repo": "MemPalace",
+    "repoUrl": "https://github.com/MemPalace/mempalace",
+    "stars": 60950,
+    "logo": "https://raw.githubusercontent.com/MemPalace/mempalace/develop/assets/mempalace_logo.png",
+    "banner": "https://github.com/MemPalace.png",
+    "bannerAlt": "MemPalace project avatar",
+    "pr": 3174,
+    "label": "Find useful search results",
+    "diagramTitle": "Keep search results relevant",
+    "flow": [
+      "Search for\\na memory",
+      "Filter out\\nweak matches",
+      "See relevant\\nresults"
+    ],
+    "footNote": "Mining also explains skipped files",
+    "title": "Search memories by relevance and explain skipped files",
+    "summary": "I added a search cutoff so weak matches can be excluded, and made the mining summary name files that were too short to save.",
+    "cvLine": "Added a cosine-distance cutoff to CLI memory search and made miner summaries name undersized files; validated with 9,327 passing tests and Ruff checks",
+    "skills": [
+      "Python",
+      "Vector search",
+      "CLI design",
+      "pytest",
+      "Ruff"
+    ],
+    "story": {
+      "title": "Keep weak memory matches out of search results",
+      "lead": "The command line search could show unrelated memories, while mining gave little detail about files it skipped.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "Search always showed the nearest memories even when they were weak matches. Mining did not name files skipped because their contents were too short."
+        },
+        {
+          "heading": "My fix",
+          "text": "I added a distance limit that filters weak search matches before the result count is applied. The mining summary now states the minimum size and names up to ten short files."
+        },
+        {
+          "heading": "The outcome",
+          "text": "Search can now return no results when nothing is close enough, and the mining output explains which short files were skipped. The full local test suite passed with 9,327 tests and 88 skipped; Ruff checks passed."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #3174",
+          "url": "https://github.com/MemPalace/mempalace/pull/3174"
+        },
+        {
+          "label": "Related issue #411",
+          "url": "https://github.com/MemPalace/mempalace/issues/411"
+        }
+      ]
+    }
   }
 ]
