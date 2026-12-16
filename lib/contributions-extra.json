@@ -1635,5 +1635,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "agent-browser",
+    "repoUrl": "https://github.com/vercel-labs/agent-browser",
+    "stars": 56399,
+    "logo": "https://raw.githubusercontent.com/vercel-labs/agent-browser/main/docs/src/app/og/labs-logo.svg",
+    "banner": "https://raw.githubusercontent.com/vercel-labs/agent-browser/main/docs/public/landing/home-og.png",
+    "bannerAlt": "agent-browser official landing image showing a browser automation session",
+    "pr": 3000,
+    "label": "Open headed browsers at the requested size",
+    "diagramTitle": "Apply the requested window size at launch",
+    "flow": [
+      "Choose a\nwindow size",
+      "Launch a\nheaded browser",
+      "Open at the\nchosen size"
+    ],
+    "footNote": "Explicit sizes and maximized windows still take precedence",
+    "title": "Made headed browser windows open at the requested size",
+    "summary": "I fixed headed browser launches so the window opens at the requested size while preserving explicit window settings.",
+    "cvLine": "Applied viewport-derived window sizes to headed Chromium launches while preserving explicit and maximized settings; validated with 30 passing argument tests and clean formatting and lint checks",
+    "skills": [
+      "Rust",
+      "Browser automation",
+      "Chromium",
+      "Unit testing"
+    ],
+    "story": {
+      "title": "Open headed browser windows at the requested size",
+      "lead": "Headed browser sessions opened at Chrome’s default size even when a viewport size was configured.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "The launch code applied the default window size only to headless browsers, so headed windows first opened at Chrome’s own size."
+        },
+        {
+          "heading": "My fix",
+          "text": "I let headed launches use the configured viewport size at startup, while retaining the existing priority for an explicit window size or maximized window."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The launch argument tests now cover headed sizing, explicit sizes and maximized windows. All 30 targeted tests passed, and formatting and lint checks were clean."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #3000",
+          "url": "https://github.com/vercel-labs/agent-browser/pull/3000"
+        },
+        {
+          "label": "Related issue #2076",
+          "url": "https://github.com/vercel-labs/agent-browser/issues/2076"
+        }
+      ]
+    }
   }
 ]
