@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { PROFILE } from '@/lib/data'
+import { asset } from '@/lib/asset'
 import { Reveal } from './Reveal'
 import { SocialLinks } from './SocialLinks'
 import { SectionMascot } from './SectionMascot'
@@ -52,12 +53,14 @@ export function Contact() {
       </Reveal>
 
       <Reveal delay={60} className="mt-6 text-lg text-[var(--mute)]">
-        Open to new work. Say hello.
+        Open to Senior AI Engineer, AI Architect, Staff AI Engineer and AI Lead opportunities.
       </Reveal>
 
       <Reveal delay={100} className="mt-10 flex flex-wrap items-center gap-4">
         <SocialLinks size={24} />
-        <span className="text-sm text-[var(--mute)]">{PROFILE.location}</span>
+        <span className="text-sm text-[var(--mute)]">{PROFILE.location} · {PROFILE.workAuthorization} · {PROFILE.mobility}</span>
+        <a className="pill pill-outline text-sm" href={asset(PROFILE.resume)} download>Download résumé</a>
+        <span className="text-sm text-[var(--mute)]">{PROFILE.languages}</span>
       </Reveal>
     </section>
   )

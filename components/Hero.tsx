@@ -17,6 +17,7 @@ export function Hero() {
         {PROFILE.name}
       </h1>
       <p className="mt-6 text-xl md:text-3xl font-light text-[var(--mute)]">{PROFILE.role}</p>
+      <p className="mt-3 max-w-3xl text-sm md:text-base text-[var(--mute)]">{PROFILE.roleSub}</p>
       <SocialLinks variant="circle" size={30} className="mt-14" />
 
       <dl className="mt-16 flex items-stretch justify-center divide-x divide-[var(--line)] border-y border-[var(--line)]">

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { asset } from '@/lib/asset'
 import { siGooglecloud, siNvidia } from 'simple-icons'
-import { CERTIFICATIONS, type CertificationEntry } from '@/lib/data'
+import { CERTIFICATIONS, OTHER_CERTIFICATIONS, type CertificationEntry } from '@/lib/data'
 import { Reveal } from './Reveal'
 import { SectionMascot } from './SectionMascot'
 
@@ -42,7 +42,25 @@ function Logo({ logo, issuer }: Pick<CertificationEntry, 'logo' | 'issuer'>) {
   )
 }
 
-// Logo-first tiles: the issuer's mark carries the card, with a short caption.
+// The original logo-first tile layout is retained for both selected and additional credentials.
+function CertificateGrid({ certificates }: { certificates: CertificationEntry[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+      {certificates.map((cert, i) => (
+        <Reveal key={cert.title} delay={i * 50}>
+          <article className="flex h-full flex-col items-center rounded-2xl border border-[var(--line)] bg-[var(--card)] p-6 text-center transition-all duration-300 hover:scale-[1.03] hover:border-[var(--ink)]">
+            <Logo logo={cert.logo} issuer={cert.issuer} />
+            <p className="mt-5 text-[15px] font-normal leading-snug">{cert.title}</p>
+            <p className="mt-auto pt-4 text-xs text-[var(--mute)]">
+              {cert.issuer} · {cert.date}
+            </p>
+          </article>
+        </Reveal>
+      ))}
+    </div>
+  )
+}
+
 export function Certifications() {
   return (
     <section id="certifications" className="section">
@@ -55,19 +73,13 @@ export function Certifications() {
         </div>
       </Reveal>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-        {CERTIFICATIONS.map((cert, i) => (
-          <Reveal key={cert.title} delay={i * 50}>
-            <article className="flex h-full flex-col items-center rounded-2xl border border-[var(--line)] bg-[var(--card)] p-6 text-center transition-all duration-300 hover:scale-[1.03] hover:border-[var(--ink)]">
-              <Logo logo={cert.logo} issuer={cert.issuer} />
-              <p className="mt-5 text-[15px] font-normal leading-snug">{cert.title}</p>
-              <p className="mt-auto pt-4 text-xs text-[var(--mute)]">
-                {cert.issuer} · {cert.date}
-              </p>
-            </article>
-          </Reveal>
-        ))}
-      </div>
+      <CertificateGrid certificates={CERTIFICATIONS} />
+      <details className="mt-6 text-sm text-[var(--mute)]">
+        <summary className="cursor-pointer underline underline-offset-4">View additional certifications</summary>
+        <div className="mt-5">
+          <CertificateGrid certificates={OTHER_CERTIFICATIONS} />
+        </div>
+      </details>
     </section>
   )
 }

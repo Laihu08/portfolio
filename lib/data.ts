@@ -1,20 +1,23 @@
 import ossLive from './oss-live.json'
 import extraContributions from './contributions-extra.json'
-// Single source of truth for all on-page content. Every name, date, company, skill
-// and achievement here is taken verbatim from the résumé — nothing invented.
+// Single source of truth for all on-page content. Content is based on the résumé, verified public contributions, and user-provided career details.
 // Components only read from this file.
 
 export const PROFILE = {
   name: 'Rahul Selvaraj',
-  role: 'Senior AI Engineer',
-  roleSub: 'Agentic AI, Full-Stack AI Systems & Cloud',
+  role: 'AI Engineer · Enterprise & Agentic AI',
+  roleSub: '10+ enterprise AI agents delivered · Taiwan APRC holder · Open to relocation',
   location: 'Taiwan',
+  workAuthorization: 'Taiwan APRC holder',
+  mobility: 'Open to international relocation',
+  languages: 'Tamil, English and intermediate Mandarin',
+  resume: '/Rahul_Selvaraj_Resume_2026_06.pdf',
   email: 'srahul.pk98@gmail.com',
   github: 'https://github.com/Laihu08',
   linkedin: 'https://www.linkedin.com/in/rahul-selvaraj',
-  pitch: 'I build production AI for industry and medicine.',
+  pitch: 'I build reliable production AI for industry and healthcare.',
   summary:
-    'AI software engineer with 5+ years of experience building and deploying production AI systems across industrial and medical applications. Strong hands-on background in Python, agentic AI, multi-agent orchestration, RAG, REST APIs, GCP/Vertex AI, CI/CD, containerized deployment, model evaluation and monitoring. Experienced in translating business and engineering needs into reliable AI solutions and reusable software patterns across cross-functional teams.',
+    'AI engineer with 5+ years of experience in production AI, enterprise agentic systems and intelligent medical technology. Delivered 10+ enterprise AI agents on GCP, managing two engineers and owning internal AI projects. Experienced in architecture, model evaluation, monitoring, guardrails and regulated-product engineering.',
 }
 
 export const NAV = [
@@ -133,22 +136,20 @@ export const EXPERIENCE: ExperienceEntry[] = [
     start: 'Aug 2025',
     end: 'Present',
     bullets: [
-      'Built a multi-agent orchestration system for internal automation, from architecture to production on GCP.',
-      'Integrated LLM, VLM and multimodal agents into real-time industrial workflows.',
-      'Shipped scalable AI services on Vertex AI, connected through REST APIs.',
-      'Containerised AI workloads with Docker and Kubernetes, deployed through MLOps CI/CD pipelines.',
-      'Applied GPU infrastructure practices for multi-GPU scaling, workload scheduling and performance tuning.',
-      'Brought open-source agent frameworks into enterprise infrastructure and defined reusable patterns.',
-      'Added evaluation, monitoring and guardrails for reliable, responsible AI.',
+      'Delivered 10+ enterprise AI agents, from architecture and integration to production deployment on GCP.',
+      'Own internal AI projects spanning business intelligence, reporting automation, sales forecasting and office assistance.',
+      'Manage two engineers within a four-person R&D team, providing technical direction and coordinating delivery.',
+      'Integrated LLMs, VLMs and multimodal agents into enterprise workflows using Vertex AI and REST APIs.',
+      'Containerised AI workloads with Docker and Kubernetes; applied MLOps CI/CD, GPU scheduling and performance tuning.',
+      'Defined reusable patterns for open-source agent frameworks, evaluation, monitoring and guardrails.',
     ],
     short: [
-      'Multi-agent system, built to production on GCP',
-      'LLM, VLM & multimodal agents in industrial workflows',
-      'AI services on Vertex AI + REST APIs',
-      'Docker, Kubernetes & MLOps CI/CD',
-      'Multi-GPU scaling & performance tuning',
-      'Open-source agent frameworks in enterprise',
-      'Evaluation, monitoring & guardrails',
+      '10+ enterprise AI agents delivered on GCP',
+      'Own reporting, forecasting and office-assistant projects',
+      'Manage two engineers in a four-person R&D team',
+      'LLM, VLM and multimodal services via Vertex AI + APIs',
+      'Docker, Kubernetes, MLOps CI/CD and GPU optimisation',
+      'Reusable architecture, evaluation, monitoring and guardrails',
     ],
   },
   {
@@ -160,18 +161,18 @@ export const EXPERIENCE: ExperienceEntry[] = [
     start: 'Oct 2021',
     end: 'Jul 2025',
     bullets: [
-      'Built AI posture-detection and pressure-alert systems from embedded sensor data.',
-      'Developed cross-platform apps integrated with custom medical hardware.',
-      'Automated actuator and sensor testing: manual QA time down 90%, remote testability up 75%.',
-      'Diagnosed issues across software, hardware and system layers.',
-      'Worked with European teams on CE/FDA compliance.',
+      'Built AI posture detection and pressure alerts for intelligent assistive technology using embedded sensor data.',
+      'Developed cross-platform mobile apps integrated with custom medical hardware.',
+      'Automated actuator and sensor testing, reducing manual QA time by 90% and improving remote testability by 75%.',
+      'Co-invented two international patent applications and contributed to the 2025 Taiwan Excellence Award-winning product.',
+      'Diagnosed software, hardware and system issues; collaborated with European teams on CE/FDA compliance-related engineering.',
     ],
     short: [
-      'AI posture detection & pressure alerts',
-      'Cross-platform apps for medical hardware',
+      'AI posture detection and pressure alerts',
+      'Cross-platform apps integrated with medical hardware',
       'Test automation: QA time −90%, remote testability +75%',
-      'Debugging across software & hardware',
-      'CE/FDA compliance with European teams',
+      'Two patent applications and Taiwan Excellence 2025 contribution',
+      'Hardware/software debugging and CE/FDA collaboration',
     ],
   },
   {
@@ -356,7 +357,7 @@ const BASE_CONTRIBUTIONS: ContributionEntry[] = [
     summary:
       'I updated Paperclip to accept a valid sign-in when a service provides an authorization code but does not offer an optional refresh token.',
     cvLine:
-      'Made HMAC-SHA256 webhook verification accept mixed legacy and current signature headers, so trusted routine triggers fire reliably',
+      'Added OAuth authorization-code support for providers without refresh tokens, extending third-party service integration',
     skills: ['TypeScript', 'OAuth', 'Integration testing', 'Vitest'],
     story: {
       title: 'Connect services with simpler sign-in',
@@ -395,7 +396,7 @@ const BASE_CONTRIBUTIONS: ContributionEntry[] = [
     summary:
       'I fixed a webhook issue where Paperclip could reject a valid request when the sender included both older and newer signature headers.',
     cvLine:
-      'Added OAuth authorization-code support for providers without refresh tokens, extending third-party service integration',
+      'Made HMAC-SHA256 webhook verification accept mixed legacy and current signature headers, so trusted routine triggers fire reliably',
     skills: ['TypeScript', 'Webhooks', 'HMAC-SHA256', 'Vitest'],
     story: {
       title: 'Help valid webhook requests reach their routine',
@@ -478,6 +479,22 @@ export const CONTRIBUTIONS: ContributionEntry[] = [
   }
 }
 
+// Eight verified merged contributions highlight distinct senior engineering skills.
+const FEATURED_PR_KEYS = [
+  'https://github.com/opensandbox-group/OpenSandbox#2559',
+  'https://github.com/headroomlabs-ai/headroom#4626',
+  'https://github.com/Q00/ouroboros#2818',
+  'https://github.com/invoke-ai/InvokeAI#10313',
+  'https://github.com/openlit/openlit#1942',
+  'https://github.com/HKUDS/DeepTutor#3376',
+  'https://github.com/algorithmicsuperintelligence/openevolve#616',
+  'https://github.com/OpenMontageInc/OpenMontage#979',
+]
+export const FEATURED_CONTRIBUTIONS = FEATURED_PR_KEYS.flatMap((key) => {
+  const entry = CONTRIBUTIONS.find((c) => `${c.repoUrl}#${c.pr}` === key && c.status === 'merged')
+  return entry ? [entry] : []
+})
+
 // Open Source Contributor stat tiles, generated from the contribution cards and live data,
 // so every routine update (new PR, merge) also updates the Experience section.
 function ossStats(): NonNullable<ExperienceEntry['stats']> {
@@ -510,7 +527,7 @@ export interface ProjectEntry {
   artwork?: { banner: string; logo: string; alt: string }
 }
 
-export const PROJECTS: ProjectEntry[] = [
+const ALL_PROJECTS: ProjectEntry[] = [
   {
     title: 'ProofPR',
     kind: 'ProofPR',
@@ -553,6 +570,28 @@ export const PROJECTS: ProjectEntry[] = [
     releaseUrl: 'https://github.com/Laihu08/retake/releases/tag/v0.2.1',
     demoUrl: 'https://github.com/Laihu08/retake/tree/main/examples/capsulate',
     freeUrl: 'https://www.agensi.io/skills/retake-recover-ai-coding-work-in-git',
+  },
+  {
+    title: 'Enterprise Multi-Agent AI Delivery',
+    kind: 'BizLink · Case Study',
+    mark: 'Enterprise AI',
+    label: 'Automate complex internal business workflows',
+    diagramTitle: 'Enterprise requests to reliable agent outputs',
+    flow: ['Business\nworkflow', 'Agent orchestration\n+ tools', 'Evaluated\noutput'],
+    footNote: 'Conceptual architecture · GCP',
+    summary: 'Problem: internal teams need reliable reporting, forecasting and assistance. My role: own AI delivery, integrate models and enterprise APIs, and guide engineering implementation. Result: delivered 10+ enterprise AI agents with production evaluation, monitoring and guardrails. Architecture is intentionally high-level.',
+    tags: ['Multi-agent systems', 'Vertex AI', 'GCP', 'MLOps', 'Technical leadership'],
+  },
+  {
+    title: 'Intelligent Seating and Sensor-Driven Care',
+    kind: 'Karma Medical · Case Study',
+    mark: 'Medical AI',
+    label: 'Connect embedded sensors to intelligent feedback',
+    diagramTitle: 'Pressure measurements to meaningful posture alerts',
+    flow: ['Embedded\nsensors', 'Posture & pressure\nlogic', 'Mobile feedback\n+ remote QA'],
+    footNote: 'Conceptual architecture · Medical devices',
+    summary: 'Problem: provide useful posture and pressure feedback while making hardware testing repeatable. My role: develop sensor-driven AI, mobile integration and actuator/sensor test automation. Result: 90% less manual QA time and 75% improved remote testability.',
+    tags: ['Machine learning', 'Embedded sensors', 'BLE', 'Flutter', 'Test automation'],
   },
   {
     title: 'LLM Multi-Agent Planning System',
@@ -607,6 +646,10 @@ export const PROJECTS: ProjectEntry[] = [
   },
 ]
 
+// Prioritise engineering products, enterprise case studies and graduate research.
+export const PROJECTS = ALL_PROJECTS.filter((p) => !['LLM Multi-Agent Planning System', 'LLM RAG Chatbot', 'Hybrid AI Chatbot (CAG + RAG)'].includes(p.title))
+export const ADDITIONAL_PROJECTS = ALL_PROJECTS.filter((p) => !PROJECTS.includes(p))
+
 // Education sits in the same timeline as work, after it (no scores shown).
 export const TIMELINE: ExperienceEntry[] = [
   ...EXPERIENCE,
@@ -619,8 +662,8 @@ export const TIMELINE: ExperienceEntry[] = [
     start: 'Sep 2019',
     end: 'Sep 2021',
     education: true,
-    bullets: ['Thesis: self-supervised depth completion for 3D object detection.'],
-    short: ['Thesis: depth completion for 3D detection'],
+    bullets: ['Graduate research: self-supervised depth completion for autonomous-driving 3D object detection, combining LiDAR and RGB imagery and evaluated on KITTI.'],
+    short: ['ML/AI research: LiDAR + RGB depth completion, evaluated on KITTI'],
   },
   {
     title: 'B.Tech Electronics and Instrumentation Engineering',
@@ -647,7 +690,7 @@ export interface CertificationEntry {
   logo: string // image path under /public, or 'microsoft' | 'googlecloud' | 'nvidia' for inline marks
 }
 
-export const CERTIFICATIONS: CertificationEntry[] = [
+const ALL_CERTIFICATIONS: CertificationEntry[] = [
   { title: 'AI Infrastructure and Operations Fundamentals', issuer: 'NVIDIA', date: 'Oct 2026', logo: 'nvidia' },
   { title: 'AI and Career Empowerment', issuer: 'Robert H. Smith School of Business', date: 'Mar 2026', logo: '/logos/umd-smith.png' },
   { title: 'Understanding Agentic AI', issuer: 'Digital Workforce Services', date: 'May 2025', logo: '/logos/digital-workforce.png' },
@@ -657,19 +700,26 @@ export const CERTIFICATIONS: CertificationEntry[] = [
   { title: 'Prompt Design in Vertex AI', issuer: 'Google Cloud', date: 'Mar 2025', logo: 'googlecloud' },
 ]
 
-// About Me — in Rahul's own words.
+export const CERTIFICATIONS = [
+  ...ALL_CERTIFICATIONS.filter((c) => c.issuer === 'NVIDIA'),
+  ...ALL_CERTIFICATIONS.filter((c) => c.title === 'Evaluate Generative AI Performance in Azure AI Foundry'),
+  ...ALL_CERTIFICATIONS.filter((c) => c.issuer === 'Google Cloud'),
+]
+export const OTHER_CERTIFICATIONS = ALL_CERTIFICATIONS.filter((c) => !CERTIFICATIONS.includes(c))
+
+// About Me — professional positioning.
 export const ABOUT_LINES = [
-  'I always want to know why, not just how.',
-  "When something I built finally works, I'm genuinely proud.",
-  "In my free time, I'm out with friends trying something new.",
+  'I build reliable AI systems for industry and healthcare, from architecture to real-world deployment.',
+  'At BizLink, I have delivered 10+ enterprise AI agents and manage two engineers in a four-person R&D team.',
+  'My background spans machine-learning research, intelligent medical technology, patent contributions and open-source AI infrastructure.',
 ]
 
-export const ABOUT_TAGS = ['Logical', 'Honest', 'Persistent', 'Techie', 'Friends first']
+export const ABOUT_TAGS = ['Enterprise AI', 'Agentic AI', 'Technical leadership', 'Medical AI', 'AI reliability']
 
 // Shown under the name on the opening screen.
 export const HERO_STATS = [
   { value: 5, suffix: '+', label: 'Years of experience' },
-  { value: 2, suffix: '', label: 'International patents', icon: 'patent' as const },
+  { value: 2, suffix: '', label: 'Patent applications', icon: 'patent' as const },
   {
     value: (ossLive as { githubContributions: number }).githubContributions,
     suffix: '',
@@ -691,13 +741,13 @@ export interface AchievementEntry {
 
 export const ACHIEVEMENTS: AchievementEntry[] = [
   {
-    title: 'Co-inventor of two international patents',
-    detail: 'Smart assistive technology · USA, Europe, Taiwan, India',
+    title: 'Co-inventor of two international patent applications',
+    detail: 'AI-driven sensor and assistive technology · US, Europe, Taiwan, India filings',
     logo: 'patent',
   },
   {
     title: '2025 Taiwan Excellence Award',
-    detail: 'Contributed to sensor-driven innovations',
+    detail: 'Contributed to intelligent seating and sensor-driven assistive technology at Karma Medical Products',
     logo: '/logos/taiwan-excellence.svg',
   },
 ]

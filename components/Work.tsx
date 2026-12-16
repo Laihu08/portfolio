@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- fixed-size contribution and project artwork for static export */
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { CONTRIBUTIONS, PROJECTS, type ContributionEntry, type ProjectEntry } from '@/lib/data'
+import { CONTRIBUTIONS, FEATURED_CONTRIBUTIONS, PROJECTS, ADDITIONAL_PROJECTS, type ContributionEntry, type ProjectEntry } from '@/lib/data'
 import { asset } from '@/lib/asset'
 import { Reveal } from './Reveal'
 import { SectionMascot } from './SectionMascot'
@@ -439,6 +439,10 @@ function StoryDialog({ c, onClose }: { c: ContributionEntry | null; onClose: () 
 
 export function Work() {
   const [story, setStory] = useState<ContributionEntry | null>(null)
+  const [showAllContributions, setShowAllContributions] = useState(false)
+  const [showAllProjects, setShowAllProjects] = useState(false)
+  const visibleContributions = showAllContributions ? SORTED_CONTRIBUTIONS : FEATURED_CONTRIBUTIONS
+  const visibleProjects = showAllProjects ? [...PROJECTS, ...ADDITIONAL_PROJECTS] : PROJECTS
   // Card details are expanded on desktop and collapsed behind a toggle on phones.
   const [detailsOpen, setDetailsOpen] = useState(true)
 
@@ -452,8 +456,8 @@ export function Work() {
 
   return (
     <section className="section">
-      <Carousel id="open-source" title="Open source contributions" noun="contribution" count={SORTED_CONTRIBUTIONS.length}>
-        {SORTED_CONTRIBUTIONS.map((c, i) => (
+      <Carousel key={`contributions-${showAllContributions}`} id="open-source" title="Open source contributions" noun="contribution" count={visibleContributions.length}>
+        {visibleContributions.map((c, i) => (
           <div key={`${c.repo}-${c.pr}`} className="oss-slide">
             <Reveal delay={(i % 2) * 70}>
               <ContributionCard c={c} detailsOpen={detailsOpen} onExplore={() => setStory(c)} />
@@ -462,8 +466,15 @@ export function Work() {
         ))}
       </Carousel>
 
-      <Carousel id="work" title="Projects" noun="project" count={PROJECTS.length}>
-        {PROJECTS.map((p, i) => (
+      <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-[var(--mute)]">
+        <span>{showAllContributions ? 'All tracked contributions' : `${FEATURED_CONTRIBUTIONS.length} selected merged contributions`}</span>
+        <button className="pill pill-outline" type="button" aria-expanded={showAllContributions} onClick={() => setShowAllContributions((value) => !value)}>
+          {showAllContributions ? 'Show featured contributions' : 'Show all contributions'}
+        </button>
+      </div>
+
+      <Carousel key={`projects-${showAllProjects}`} id="work" title="Projects" noun="project" count={visibleProjects.length}>
+        {visibleProjects.map((p, i) => (
           <div key={p.title} className="oss-slide">
             <Reveal delay={(i % 2) * 70}>
               <ProjectCard p={p} detailsOpen={detailsOpen} />
@@ -471,6 +482,13 @@ export function Work() {
           </div>
         ))}
       </Carousel>
+
+      <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-[var(--mute)]">
+        <span>{showAllProjects ? 'All projects' : 'Featured work and case studies'}</span>
+        <button className="pill pill-outline" type="button" aria-expanded={showAllProjects} onClick={() => setShowAllProjects((value) => !value)}>
+          {showAllProjects ? 'Show featured projects' : 'Show all projects'}
+        </button>
+      </div>
 
       <StoryDialog c={story} onClose={() => setStory(null)} />
     </section>
