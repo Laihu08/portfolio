@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-17T23:13:04+00:00",
-  "total": 36,
-  "githubContributions": 1045,
+  "updatedAt": "2026-12-17T23:14:16+00:00",
+  "total": 37,
+  "githubContributions": 1046,
   "items": {
     "https://github.com/EKKOLearnAI/ekko-studio#3867": {
       "stars": 12028,
@@ -57,6 +57,10 @@
     },
     "https://github.com/confident-ai/deepeval#4037": {
       "stars": 20313,
+      "status": "open"
+    },
+    "https://github.com/coreyhaines31/marketingskills#1224": {
+      "stars": 66909,
       "status": "open"
     },
     "https://github.com/headroomlabs-ai/headroom#4626": {

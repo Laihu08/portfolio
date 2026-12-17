@@ -1743,5 +1743,60 @@
         }
       ]
     }
+  },
+  {
+    "repo": "marketingskills",
+    "repoUrl": "https://github.com/coreyhaines31/marketingskills",
+    "stars": 66909,
+    "logo": "https://github.com/coreyhaines31.png",
+    "banner": "https://github.com/coreyhaines31.png",
+    "bannerAlt": "Corey Haines avatar logo",
+    "pr": 1224,
+    "label": "Small-budget ads pause test",
+    "diagramTitle": "Offline CRM and phone log pause test",
+    "flow": [
+      "Pause ads\\nchannel",
+      "Log CRM &\\nphone leads",
+      "Compare lead\\nvolumes"
+    ],
+    "footNote": "Verified offline lead attribution",
+    "title": "Added small-budget ads pause test for CRM & phone logs",
+    "summary": "I added a small-budget acquisition pause test reference to marketingskills so team leads can measure ad incrementality directly against phone and CRM logs.",
+    "cvLine": "Added a small-budget channel acquisition pause test with on/off logging worksheets for CRM and phone logs; validated across 53 skill specification and linting suites",
+    "skills": [
+      "Marketing Engineering",
+      "Attribution Science",
+      "Node.js",
+      "Plugin Spec",
+      "Documentation"
+    ],
+    "story": {
+      "title": "Measure small-budget ad incrementality using offline lead logs",
+      "lead": "Ad platforms report conversion credit internally, making it hard for small-budget marketers to measure real incremental channel impact without expensive geo holdouts.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "Small-budget campaigns lacked a practical methodology to test channel incrementality directly against offline phone calls and CRM logs instead of platform-reported conversions."
+        },
+        {
+          "heading": "My fix",
+          "text": "I added skills/attribution/references/pause-test.md with on/off logging worksheets, cross-linked brand search pause tests, linked it from SKILL.md, and updated metadata versions across the plugin specification."
+        },
+        {
+          "heading": "The outcome",
+          "text": "All 53 skills passed specification validation, JSON parse validation, version consistency checks, and hidden content audit cleanly."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #1224",
+          "url": "https://github.com/coreyhaines31/marketingskills/pull/1224"
+        },
+        {
+          "label": "Related issue #982",
+          "url": "https://github.com/coreyhaines31/marketingskills/issues/982"
+        }
+      ]
+    }
   }
 ]
