@@ -1689,5 +1689,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "Claude Plugins Official",
+    "repoUrl": "https://github.com/anthropics/claude-plugins-official",
+    "stars": 50067,
+    "logo": "https://github.com/anthropics.png",
+    "banner": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-md-management/claude-md-improver-example.png",
+    "bannerAlt": "Official claude-md-improver example from the repository",
+    "pr": 7387,
+    "label": "Run instruction editing only on request",
+    "diagramTitle": "Require a person to start the editing skill",
+    "flow": [
+      "Skill is\navailable",
+      "Person\ninvokes it",
+      "Instructions\ncan be edited"
+    ],
+    "footNote": "A person chooses when it runs",
+    "title": "Put instruction editing under direct control",
+    "summary": "I made the instruction editing skill run only when a person invokes it.",
+    "cvLine": "Added an explicit invocation requirement to an AI instruction editing skill, preventing automatic starts; verified the skill frontmatter parses with the setting enabled",
+    "skills": [
+      "YAML",
+      "AI agent skills",
+      "Configuration",
+      "Validation"
+    ],
+    "story": {
+      "title": "Make instruction editing a deliberate action",
+      "lead": "The skill can edit instruction files, so it should start only when someone asks it to.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "The claude-md-improver skill can edit instruction files, but its configuration allowed the model to start it without a direct request."
+        },
+        {
+          "heading": "My fix",
+          "text": "I added one frontmatter setting that requires a person to invoke the skill."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The frontmatter parses correctly and the new setting is true. The pull request is open; repository CI was not run locally."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #7387",
+          "url": "https://github.com/anthropics/claude-plugins-official/pull/7387"
+        },
+        {
+          "label": "Related issue #7385",
+          "url": "https://github.com/anthropics/claude-plugins-official/issues/7385"
+        }
+      ]
+    }
   }
 ]

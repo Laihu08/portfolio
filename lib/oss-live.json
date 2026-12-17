@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-17T11:19:35+00:00",
-  "total": 35,
-  "githubContributions": 1030,
+  "updatedAt": "2026-12-17T11:21:00+00:00",
+  "total": 36,
+  "githubContributions": 1031,
   "items": {
     "https://github.com/EKKOLearnAI/ekko-studio#3867": {
       "stars": 12023,
@@ -49,6 +49,10 @@
     },
     "https://github.com/algorithmicsuperintelligence/openevolve#678": {
       "stars": 8046,
+      "status": "open"
+    },
+    "https://github.com/anthropics/claude-plugins-official#7387": {
+      "stars": 50067,
       "status": "open"
     },
     "https://github.com/confident-ai/deepeval#4037": {
@@ -120,15 +124,15 @@
       "status": "merged"
     },
     "https://github.com/paperclipai/paperclip#18580": {
-      "stars": 122563,
+      "stars": 122565,
       "status": "closed"
     },
     "https://github.com/paperclipai/paperclip#18589": {
-      "stars": 122563,
+      "stars": 122565,
       "status": "open"
     },
     "https://github.com/paperclipai/paperclip#19420": {
-      "stars": 122563,
+      "stars": 122565,
       "status": "open"
     },
     "https://github.com/roboflow/supervision#3033": {
