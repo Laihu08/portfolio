@@ -1798,5 +1798,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "LocalAI",
+    "repoUrl": "https://github.com/mudler/LocalAI",
+    "stars": 50888,
+    "logo": "https://raw.githubusercontent.com/mudler/LocalAI/master/core/http/static/logo.png",
+    "banner": "https://raw.githubusercontent.com/mudler/LocalAI/master/docs/static/images/readme/hero.jpg",
+    "bannerAlt": "LocalAI official README hero image",
+    "pr": 14014,
+    "label": "Verify Torch XPU availability",
+    "diagramTitle": "Rework Diffusers backend device selection",
+    "flow": [
+      "Check XPU\\nenv var",
+      "Verify Torch\\navailability",
+      "Fallback to CPU\\nif missing"
+    ],
+    "footNote": "Prevents backend crashes when XPU is missing",
+    "title": "Fixed Diffusers backend acceleration selection",
+    "summary": "I reworked the Diffusers backend device selection to verify Torch XPU availability before selecting acceleration or querying device names.",
+    "cvLine": "Reworked Diffusers device selection to check Torch XPU availability before querying devices, preventing backend import crashes on non-XPU hosts; validated with 8 unit tests",
+    "skills": [
+      "Python",
+      "PyTorch",
+      "Diffusers",
+      "Unit testing"
+    ],
+    "story": {
+      "title": "Verify Torch XPU availability in Diffusers backend",
+      "lead": "When XPU=1 was set on a host without PyTorch XPU support, the Diffusers backend crashed on import or selected an unavailable device.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "The backend assumed XPU hardware and Torch driver support were present whenever the XPU environment variable was set, leading to import-time failures on non-XPU environments."
+        },
+        {
+          "heading": "My fix",
+          "text": "I updated the device selection logic to verify torch.xpu.is_available() before reading device names or enabling XPU acceleration, emitting a warning and falling back to CPU when unavailable."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The unit test suite passed 8 tests covering device selection, fallback behavior, and torch.xpu availability detection without needing a GPU."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #14014",
+          "url": "https://github.com/mudler/LocalAI/pull/14014"
+        },
+        {
+          "label": "Related issue #13291",
+          "url": "https://github.com/mudler/LocalAI/issues/13291"
+        }
+      ]
+    }
   }
 ]
