@@ -1852,5 +1852,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "Orca",
+    "repoUrl": "https://github.com/stablyai/orca",
+    "stars": 196631,
+    "logo": "https://raw.githubusercontent.com/stablyai/orca/main/resources/icon.png",
+    "banner": "https://github.com/stablyai.png",
+    "bannerAlt": "StablyAI’s GitHub profile image",
+    "pr": 74509,
+    "label": "Keep bot tools available during brief sign-in outages",
+    "diagramTitle": "Recover from a temporary sign-in failure",
+    "flow": [
+      "Sign-in server\nfails briefly",
+      "Retry safely\nand record why",
+      "Bot tool\nrecovers"
+    ],
+    "footNote": "Brief outages can recover without a new sign-in",
+    "title": "Helped bot tools recover from brief sign-in failures",
+    "summary": "I added limited retries and safe failure messages so bot tools can recover when their sign-in server briefly fails.",
+    "cvLine": "Added bounded OAuth refresh retries and safe diagnostics across discovery and token transport failures; validated with 70 OAuth tests and 27 changed-file checks",
+    "skills": [
+      "TypeScript",
+      "OAuth",
+      "Network error handling",
+      "Automated testing"
+    ],
+    "story": {
+      "title": "Recover bot tools after a temporary sign-in outage",
+      "lead": "A brief failure while renewing a bot tool’s sign-in could leave that tool unavailable without explaining why.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "A timeout, network error or temporary server failure during sign-in renewal made the bot tool unavailable for that call, and the refresh path did not log a useful reason."
+        },
+        {
+          "heading": "My fix",
+          "text": "I added at most two more attempts with short delays for temporary failures and a warning that names the failure category without exposing credentials or server responses. Permanent sign-in refusals and security errors still stop immediately."
+        },
+        {
+          "heading": "The outcome",
+          "text": "Local tests verified recovery, saved renewed credentials, bounded retries and immediate stops for permanent failures. All 70 OAuth tests and 27 changed-file checks passed. A full build and live remote run were not performed."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #74509",
+          "url": "https://github.com/stablyai/orca/pull/74509"
+        },
+        {
+          "label": "Related issue #68012",
+          "url": "https://github.com/stablyai/orca/issues/68012"
+        }
+      ]
+    }
   }
 ]
