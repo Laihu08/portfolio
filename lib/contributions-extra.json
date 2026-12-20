@@ -1905,5 +1905,60 @@
         }
       ]
     }
+  },
+  {
+    "repo": "MemPalace",
+    "repoUrl": "https://github.com/MemPalace/mempalace",
+    "stars": 61051,
+    "logo": "https://raw.githubusercontent.com/MemPalace/mempalace/develop/assets/mempalace_logo.png",
+    "banner": "https://raw.githubusercontent.com/MemPalace/mempalace/develop/assets/mempalace_logo.png",
+    "bannerAlt": "MemPalace official project logo",
+    "pr": 3218,
+    "label": "Keep setup instructions accurate",
+    "diagramTitle": "Match the guide to the installed requirements",
+    "flow": [
+      "Read setup\nguide",
+      "Check package\nrequirements",
+      "Show matching\nversions"
+    ],
+    "footNote": "The guide now matches the project requirements",
+    "title": "Corrected the getting started package versions",
+    "summary": "I corrected two package versions in the getting started guide so readers see the same requirements as the project.",
+    "cvLine": "Aligned ChromaDB and PyYAML setup documentation with project dependency ranges; validated with 9,755 passing tests and Ruff lint and format checks",
+    "skills": [
+      "Documentation",
+      "Python packaging",
+      "Dependency management",
+      "pytest",
+      "Ruff"
+    ],
+    "story": {
+      "title": "Make setup requirements match the project",
+      "lead": "The getting started guide listed package versions that differed from the requirements used by the project.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "Readers of the getting started guide saw ChromaDB and PyYAML version ranges that did not match the project dependency file."
+        },
+        {
+          "heading": "My fix",
+          "text": "I updated the two version ranges in the guide to match the project dependency file exactly."
+        },
+        {
+          "heading": "The outcome",
+          "text": "Both ranges now match. The review check passed, along with 9,755 tests and Ruff lint and format checks."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #3218",
+          "url": "https://github.com/MemPalace/mempalace/pull/3218"
+        },
+        {
+          "label": "Related issue #531",
+          "url": "https://github.com/MemPalace/mempalace/issues/531"
+        }
+      ]
+    }
   }
 ]
