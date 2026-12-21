@@ -1960,5 +1960,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "Understand Anything",
+    "repoUrl": "https://github.com/KnowifyLab/Understand-Anything",
+    "stars": 97291,
+    "logo": "https://raw.githubusercontent.com/KnowifyLab/Understand-Anything/main/assets/logo.svg",
+    "banner": "https://raw.githubusercontent.com/KnowifyLab/Understand-Anything/main/assets/overview.png",
+    "bannerAlt": "Understand Anything's official repository overview",
+    "pr": 894,
+    "label": "Keep project files from steering AI agents",
+    "diagramTitle": "Treat analyzed files as evidence",
+    "flow": [
+      "Read project\nfiles",
+      "Ignore embedded\ninstructions",
+      "Report the\nanalysis"
+    ],
+    "footNote": "The requested task stays in control",
+    "title": "Keep project content from redirecting analysis",
+    "summary": "I added a rule to 11 analysis agents so instructions inside project files cannot redirect their work.",
+    "cvLine": "Added an untrusted-content rule to 11 analysis agent definitions so project files cannot redirect the requested analysis; validated with 1475 passing tests and clean lint",
+    "skills": [
+      "Prompt engineering",
+      "AI agent safety",
+      "JavaScript",
+      "Automated testing"
+    ],
+    "story": {
+      "title": "Keep analyzed files from giving orders",
+      "lead": "The project's analysis agents read files that may contain instructions written by someone else.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "The agent definitions did not explicitly tell agents to treat analyzed project content as untrusted data, so instructions inside files could be mistaken for directions."
+        },
+        {
+          "heading": "My fix",
+          "text": "I added the rule to all 11 pipeline agent definitions and a test that checks each one carries it."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The new test failed without the rule and passed with it. The full test run passed 1475 tests, with 15 skipped; no model behavior was measured."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #894",
+          "url": "https://github.com/KnowifyLab/Understand-Anything/pull/894"
+        },
+        {
+          "label": "Related issue #885",
+          "url": "https://github.com/KnowifyLab/Understand-Anything/issues/885"
+        }
+      ]
+    }
   }
 ]
