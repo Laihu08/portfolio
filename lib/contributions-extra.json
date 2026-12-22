@@ -2014,5 +2014,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "Marketing Skills",
+    "repoUrl": "https://github.com/coreyhaines31/marketingskills",
+    "stars": 67719,
+    "logo": "https://github.com/coreyhaines31.png",
+    "banner": "https://github.com/coreyhaines31.png",
+    "bannerAlt": "Corey Haines profile picture",
+    "pr": 1252,
+    "label": "Measure unbranded AI buyer prompts and quoted passages",
+    "diagramTitle": "Track how AI assistants cite brands without direct names",
+    "flow": [
+      "Ask unbranded\nbuyer prompts",
+      "Record rank &\nown-domain citations",
+      "Build What gets quoted\n& assistant tables"
+    ],
+    "footNote": "Shows where AI assistants source recommendations",
+    "title": "Added unbranded buyer prompts and citation passage tables",
+    "summary": "I extended the reverse-engineer-marketing skill to run unbranded buyer prompts across AI assistants and record quoted passage shapes.",
+    "cvLine": "Extended the reverse-engineer-marketing AI skill with unbranded buyer prompts and passage citation tables; validated with 53 skill validations and 1867 automated tests",
+    "skills": [
+      "Prompt engineering",
+      "Marketing strategy",
+      "Node.js",
+      "Automated testing"
+    ],
+    "story": {
+      "title": "Evaluate AI recommendations without naming the brand",
+      "lead": "Marketing teardowns needed to evaluate how AI assistants recommend products when the target brand name is omitted from buyer prompts.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "The Stage 2 AI answers row in the reverse-engineer-marketing skill only evaluated direct brand queries, missing how AI tools cite own-domain content when users search by category or use case."
+        },
+        {
+          "heading": "My fix",
+          "text": "I added three unbranded buyer prompts across five AI assistants (including Claude), rank and citation tracking, and What gets quoted and Assistant Answers tables in the playbook template."
+        },
+        {
+          "heading": "The outcome",
+          "text": "All 53 skills passed validation, 4 regression tests passed, and 1867 Node unit tests passed cleanly."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #1252",
+          "url": "https://github.com/coreyhaines31/marketingskills/pull/1252"
+        },
+        {
+          "label": "Related issue #988",
+          "url": "https://github.com/coreyhaines31/marketingskills/issues/988"
+        }
+      ]
+    }
   }
 ]

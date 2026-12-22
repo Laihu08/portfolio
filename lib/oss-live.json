@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-22T11:08:07+00:00",
-  "total": 40,
-  "githubContributions": 1107,
+  "updatedAt": "2026-12-22T11:09:21+00:00",
+  "total": 41,
+  "githubContributions": 1108,
   "items": {
     "https://github.com/EKKOLearnAI/ekko-studio#3867": {
       "stars": 12064,
@@ -12,11 +12,11 @@
       "status": "merged"
     },
     "https://github.com/HKUDS/DeepTutor#2857": {
-      "stars": 68687,
+      "stars": 68688,
       "status": "merged"
     },
     "https://github.com/HKUDS/DeepTutor#3376": {
-      "stars": 68687,
+      "stars": 68688,
       "status": "merged"
     },
     "https://github.com/KnowifyLab/Understand-Anything#894": {
@@ -68,6 +68,10 @@
       "status": "open"
     },
     "https://github.com/coreyhaines31/marketingskills#1224": {
+      "stars": 67719,
+      "status": "open"
+    },
+    "https://github.com/coreyhaines31/marketingskills#1252": {
       "stars": 67719,
       "status": "open"
     },
@@ -140,15 +144,15 @@
       "status": "merged"
     },
     "https://github.com/paperclipai/paperclip#18580": {
-      "stars": 123647,
+      "stars": 123646,
       "status": "closed"
     },
     "https://github.com/paperclipai/paperclip#18589": {
-      "stars": 123647,
+      "stars": 123646,
       "status": "open"
     },
     "https://github.com/paperclipai/paperclip#19420": {
-      "stars": 123647,
+      "stars": 123646,
       "status": "open"
     },
     "https://github.com/roboflow/supervision#3033": {
@@ -160,7 +164,7 @@
       "status": "open"
     },
     "https://github.com/stablyai/orca#74509": {
-      "stars": 203747,
+      "stars": 203749,
       "status": "open"
     },
     "https://github.com/usestrix/strix#1648": {
