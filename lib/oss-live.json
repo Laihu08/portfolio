@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-22T02:01:47+00:00",
+  "updatedAt": "2026-12-22T02:12:38+00:00",
   "total": 40,
-  "githubContributions": 1099,
+  "githubContributions": 1100,
   "items": {
     "https://github.com/EKKOLearnAI/ekko-studio#3867": {
       "stars": 12065,
@@ -12,23 +12,23 @@
       "status": "merged"
     },
     "https://github.com/HKUDS/DeepTutor#2857": {
-      "stars": 68608,
+      "stars": 68610,
       "status": "merged"
     },
     "https://github.com/HKUDS/DeepTutor#3376": {
-      "stars": 68608,
+      "stars": 68610,
       "status": "merged"
     },
     "https://github.com/KnowifyLab/Understand-Anything#894": {
-      "stars": 97301,
+      "stars": 97302,
       "status": "open"
     },
     "https://github.com/MemPalace/mempalace#3174": {
-      "stars": 61069,
+      "stars": 61070,
       "status": "merged"
     },
     "https://github.com/MemPalace/mempalace#3218": {
-      "stars": 61069,
+      "stars": 61070,
       "status": "open"
     },
     "https://github.com/NVIDIA-NeMo/Gym#7376": {
@@ -36,7 +36,7 @@
       "status": "open"
     },
     "https://github.com/OpenMontageInc/OpenMontage#979": {
-      "stars": 90244,
+      "stars": 90245,
       "status": "merged"
     },
     "https://github.com/Q00/ouroboros#2818": {
@@ -48,7 +48,7 @@
       "status": "open"
     },
     "https://github.com/affaan-m/ECC#3870": {
-      "stars": 326344,
+      "stars": 326347,
       "status": "merged"
     },
     "https://github.com/algorithmicsuperintelligence/openevolve#616": {
@@ -116,11 +116,11 @@
       "status": "merged"
     },
     "https://github.com/mudler/LocalAI#13887": {
-      "stars": 51057,
+      "stars": 51058,
       "status": "closed"
     },
     "https://github.com/mudler/LocalAI#14014": {
-      "stars": 51057,
+      "stars": 51058,
       "status": "open"
     },
     "https://github.com/okou-ai/okou#56150": {
@@ -140,15 +140,15 @@
       "status": "merged"
     },
     "https://github.com/paperclipai/paperclip#18580": {
-      "stars": 123557,
+      "stars": 123559,
       "status": "closed"
     },
     "https://github.com/paperclipai/paperclip#18589": {
-      "stars": 123557,
+      "stars": 123559,
       "status": "open"
     },
     "https://github.com/paperclipai/paperclip#19420": {
-      "stars": 123557,
+      "stars": 123559,
       "status": "open"
     },
     "https://github.com/roboflow/supervision#3033": {
@@ -160,11 +160,11 @@
       "status": "open"
     },
     "https://github.com/stablyai/orca#74509": {
-      "stars": 202252,
+      "stars": 202292,
       "status": "open"
     },
     "https://github.com/usestrix/strix#1648": {
-      "stars": 81565,
+      "stars": 81568,
       "status": "open"
     },
     "https://github.com/vercel-labs/agent-browser#3000": {
