@@ -2068,5 +2068,60 @@
         }
       ]
     }
+  },
+  {
+    "repo": "chunk-reload",
+    "repoUrl": "https://github.com/jeeem/chunk-reload",
+    "stars": 3,
+    "logo": "https://github.com/jeeem.png",
+    "banner": "https://github.com/jeeem.png",
+    "bannerAlt": "Repository owner avatar for chunk-reload",
+    "pr": 181,
+    "label": "Recover when a web framework catches a failed chunk",
+    "diagramTitle": "Send caught loading errors to the reload handler",
+    "flow": [
+      "A page catches\na failed chunk",
+      "Forward the\nloading error",
+      "Reload once or\nkeep navigation usable"
+    ],
+    "footNote": "One reload, then a usable fallback",
+    "title": "Help apps recover from caught loading errors",
+    "summary": "I documented how React, Vue Router, and Angular apps can forward caught chunk errors so the reload handler can recover once.",
+    "cvLine": "Documented React, Vue Router, and Angular caught chunk error forwarding to preserve one-reload recovery and usable navigation; validated with 95 passing tests and eight browser cases",
+    "skills": [
+      "Technical documentation",
+      "React",
+      "Vue Router",
+      "Angular",
+      "Browser testing"
+    ],
+    "story": {
+      "title": "Forward caught loading errors for recovery",
+      "lead": "Some web frameworks catch failed JavaScript loads before the browser-wide reload handler sees them.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "React error boundaries, Vue Router, and Angular can catch a failed JavaScript chunk, so the page may never tell the reload handler that the load failed."
+        },
+        {
+          "heading": "My fix",
+          "text": "I added a guide with a recipe for each framework. Each recipe checks whether an error is a chunk loading failure and forwards it to the browser error handler. The guide also explains the one-reload guard and usable fallback navigation."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The documentation passed 95 project tests and eight blocked-chunk browser cases. In the tested cases, forwarding triggered one reload, prevented a second reload, and left fallback navigation usable."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #181",
+          "url": "https://github.com/jeeem/chunk-reload/pull/181"
+        },
+        {
+          "label": "Related issue #141",
+          "url": "https://github.com/jeeem/chunk-reload/issues/141"
+        }
+      ]
+    }
   }
 ]
