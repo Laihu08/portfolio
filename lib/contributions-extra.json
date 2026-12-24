@@ -2178,5 +2178,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "career-ops",
+    "repoUrl": "https://github.com/career-ops-hq/career-ops",
+    "stars": 90400,
+    "logo": "https://raw.githubusercontent.com/career-ops-hq/career-ops/main/docs/logo.png",
+    "banner": "https://raw.githubusercontent.com/career-ops-hq/career-ops/main/docs/hero-banner.jpg",
+    "bannerAlt": "career-ops official project banner",
+    "pr": 10002,
+    "label": "Recognize accented company names",
+    "diagramTitle": "Match a reply to the right company",
+    "flow": [
+      "Read the\nreply",
+      "Align accented\ntext",
+      "Find the\ncompany"
+    ],
+    "footNote": "Keep matches consistent across text formats",
+    "title": "Matched accented company names across text formats",
+    "summary": "I fixed reply matching so accented company names are recognized even when an email and the tracker store their letters differently.",
+    "cvLine": "Normalized Unicode text in company matching to recognize accented names across email and tracker formats; validated with 257 passing matcher tests",
+    "skills": [
+      "JavaScript",
+      "Unicode",
+      "Text matching",
+      "Regression testing"
+    ],
+    "story": {
+      "title": "Recognize accented company names in replies",
+      "lead": "The same accented name can be stored in two valid text formats, causing a reply to miss its company record.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "A reply naming an accented company could fail to match the tracker when the email and tracker stored the accented letters in different Unicode forms."
+        },
+        {
+          "heading": "My fix",
+          "text": "I made the reply text and company name use the same Unicode form before comparing them, and added checks for three accented names and the existing word boundary."
+        },
+        {
+          "heading": "The outcome",
+          "text": "All 257 reply matcher tests passed. The broader quick test run had one unrelated web suite failure that also occurred on the unmodified branch; the PR is awaiting CI."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #10002",
+          "url": "https://github.com/career-ops-hq/career-ops/pull/10002"
+        },
+        {
+          "label": "Related issue #9994",
+          "url": "https://github.com/career-ops-hq/career-ops/issues/9994"
+        }
+      ]
+    }
   }
 ]
