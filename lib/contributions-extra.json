@@ -2123,5 +2123,60 @@
         }
       ]
     }
+  },
+  {
+    "repo": "LocalAI",
+    "repoUrl": "https://github.com/mudler/LocalAI",
+    "stars": 51108,
+    "logo": "https://raw.githubusercontent.com/mudler/LocalAI/master/core/http/static/logo.png",
+    "banner": "https://raw.githubusercontent.com/mudler/LocalAI/master/docs/static/images/readme/hero.jpg",
+    "bannerAlt": "LocalAI official README hero image",
+    "pr": 14128,
+    "label": "Make math in chat answers readable",
+    "diagramTitle": "Render math in chat answers",
+    "flow": [
+      "Read a chat\nanswer",
+      "Render math\nformulas",
+      "Show readable\nmath"
+    ],
+    "footNote": "Readable formulas in chat",
+    "title": "Made math formulas readable in chat answers",
+    "summary": "I added math rendering to LocalAI chat answers so formulas appear as readable notation instead of raw text.",
+    "cvLine": "Added KaTeX rendering to React chat markdown with sanitization and scrolling for wide equations; validated with 2,845 passing unit tests and UI lint and build checks",
+    "skills": [
+      "JavaScript",
+      "React",
+      "KaTeX",
+      "DOMPurify",
+      "Unit testing"
+    ],
+    "story": {
+      "title": "Make math answers readable in chat",
+      "lead": "Chat answers containing LaTeX formulas appeared as raw text in the web interface.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "When an AI model returned inline or block math, the chat page displayed the formula commands instead of formatted math. Wide formulas also needed room inside the answer."
+        },
+        {
+          "heading": "My fix",
+          "text": "I added KaTeX rendering to the chat markdown parser, kept the math text available to screen readers, and let wide equations scroll inside the answer. The shared project parser stays separate."
+        },
+        {
+          "heading": "The outcome",
+          "text": "Inline and block math rendered in the UI build and 2,845 unit tests passed. Prices stayed as text in the new tests; full Go and browser end-to-end suites were not run locally."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #14128",
+          "url": "https://github.com/mudler/LocalAI/pull/14128"
+        },
+        {
+          "label": "Related issue #13802",
+          "url": "https://github.com/mudler/LocalAI/issues/13802"
+        }
+      ]
+    }
   }
 ]
