@@ -2232,5 +2232,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "Codebase Memory MCP",
+    "repoUrl": "https://github.com/DeusData/codebase-memory-mcp",
+    "stars": 50354,
+    "logo": "https://github.com/DeusData.png",
+    "banner": "https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/docs/images/lens-architecture.png",
+    "bannerAlt": "Official CBM Lens architecture view from the repository",
+    "pr": 3553,
+    "label": "Link imported Python calls to the right function",
+    "diagramTitle": "Follow a call through a Python package",
+    "flow": [
+      "Import a\nfunction",
+      "Skip same-named\nclass methods",
+      "Link the\nright function"
+    ],
+    "footNote": "The call now points to the re-exported function",
+    "title": "Corrected Python call links in source folders",
+    "summary": "I fixed a case where a Python call pointed to an unrelated class method instead of the function imported by the app.",
+    "cvLine": "Corrected C import resolution for Python packages under src folders by excluding class methods from fallback matches; validated with 110 passing import tests and a before-and-after reproduction",
+    "skills": [
+      "C",
+      "Python imports",
+      "Static analysis",
+      "Regression testing"
+    ],
+    "story": {
+      "title": "Link imported Python calls to the right function",
+      "lead": "When a Python package lived under a src folder, the code graph could link an imported function call to an unrelated class method with the same name.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "The package re-exported a function, but a call to that name linked to a class method in another file. That made the graph show the wrong destination for the call."
+        },
+        {
+          "heading": "My fix",
+          "text": "I changed the import fallback to skip functions defined inside Python classes when matching an imported name. I added a regression test for both sequential and parallel indexing."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The issue reproduction now links to the intended function, while the flat package layout still behaves as before. All 110 import tests passed. The full test run had 24 installation failures that also occur on unmodified main in this environment."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #3553",
+          "url": "https://github.com/DeusData/codebase-memory-mcp/pull/3553"
+        },
+        {
+          "label": "Related issue #3549",
+          "url": "https://github.com/DeusData/codebase-memory-mcp/issues/3549"
+        }
+      ]
+    }
   }
 ]
