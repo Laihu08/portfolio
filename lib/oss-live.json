@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-25T12:10:17+00:00",
+  "updatedAt": "2026-12-25T12:11:57+00:00",
   "total": 44,
-  "githubContributions": 1164,
+  "githubContributions": 1165,
   "items": {
     "https://github.com/DeusData/codebase-memory-mcp#3553": {
       "stars": 50371,
@@ -28,7 +28,7 @@
       "status": "merged"
     },
     "https://github.com/KnowifyLab/Understand-Anything#894": {
-      "stars": 97613,
+      "stars": 97612,
       "status": "open"
     },
     "https://github.com/MemPalace/mempalace#3174": {
@@ -56,7 +56,7 @@
       "status": "open"
     },
     "https://github.com/affaan-m/ECC#3870": {
-      "stars": 328453,
+      "stars": 328456,
       "status": "merged"
     },
     "https://github.com/algorithmicsuperintelligence/openevolve#616": {
