@@ -2286,5 +2286,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "Codebase Memory MCP",
+    "repoUrl": "https://github.com/DeusData/codebase-memory-mcp",
+    "stars": 50371,
+    "logo": "https://github.com/DeusData.png",
+    "banner": "https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/docs/images/lens-architecture.png",
+    "bannerAlt": "Official Codebase Memory Lens architecture view from the repository",
+    "pr": 3584,
+    "label": "Resolve JavaScript array methods inside functions",
+    "diagramTitle": "Follow an array into a function",
+    "flow": [
+      "Pass an array\nto a function",
+      "Infer its\nitem type",
+      "Resolve methods\nin callbacks"
+    ],
+    "footNote": "Array methods and callback methods now resolve",
+    "title": "Resolved JavaScript methods from array arguments",
+    "summary": "I fixed a case where passing an array into a JavaScript function left its array and callback methods unresolved.",
+    "cvLine": "Inferred untyped JavaScript function parameter types from local array-literal calls in a C language server, resolving array and callback methods; validated with 346 passing tests",
+    "skills": [
+      "C",
+      "JavaScript analysis",
+      "Type inference",
+      "Regression testing"
+    ],
+    "story": {
+      "title": "Follow array types into JavaScript functions",
+      "lead": "A JavaScript function could receive an array but still leave methods on the array and its callback items unresolved.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "When a local function received an array of strings, the code analyzer did not infer the parameter’s array type. It could not resolve the array method or a string method used inside its callback."
+        },
+        {
+          "heading": "My fix",
+          "text": "I added inference from direct calls that pass array literals to an untyped function parameter. If the function escapes, a call is unclear, or callers disagree, the type stays unknown. I added three regression tests."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The reported array and callback methods now resolve in the regression case. All 346 tests in the language server suite passed; the new reported-case test failed before the fix."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #3584",
+          "url": "https://github.com/DeusData/codebase-memory-mcp/pull/3584"
+        },
+        {
+          "label": "Related issue #3515",
+          "url": "https://github.com/DeusData/codebase-memory-mcp/issues/3515"
+        }
+      ]
+    }
   }
 ]
