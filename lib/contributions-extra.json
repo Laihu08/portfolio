@@ -2340,5 +2340,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "Docling",
+    "repoUrl": "https://github.com/docling-project/docling",
+    "stars": 72442,
+    "logo": "https://raw.githubusercontent.com/docling-project/docling/main/docs/assets/logo.svg",
+    "banner": "https://raw.githubusercontent.com/docling-project/docling/main/docs/assets/docling_doc_hierarchy_1.png",
+    "bannerAlt": "Docling's official illustration of a document hierarchy",
+    "pr": 6285,
+    "label": "Keep document headings in order",
+    "diagramTitle": "Number headings using the document's rules",
+    "flow": [
+      "Read heading\nnumbering",
+      "Count each\nheading",
+      "Show the\nright number"
+    ],
+    "footNote": "Section numbers follow the document",
+    "title": "Corrected heading numbers in Word documents",
+    "summary": "I fixed how Docling numbers Word document headings so empty headings and skipped levels no longer throw later section numbers out of order.",
+    "cvLine": "Corrected DOCX heading numbering using numbering-definition counters and updated reference outputs; validated with 409 passing backend tests and 35 document comparisons",
+    "skills": [
+      "Python",
+      "DOCX parsing",
+      "Document conversion",
+      "pytest"
+    ],
+    "story": {
+      "title": "Keep Word heading numbers in sequence",
+      "lead": "Docling converts Word files into structured documents. Its section numbers could disagree with the numbering stored in the file.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "The converter used separate counters for heading levels. It missed numbers taken by empty headings and handled skipped levels incorrectly, so later headings could receive the wrong section number."
+        },
+        {
+          "heading": "My fix",
+          "text": "I made headings use the numbering rules stored in the Word document. Empty numbered headings still advance the count, and skipped levels use their defined starting number."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The changed reference document now shows the correct next heading number. Backend tests had 409 passes and two LibreOffice-dependent failures that also occur on the base branch; comparisons of 35 other documents found no mismatches."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #6285",
+          "url": "https://github.com/docling-project/docling/pull/6285"
+        },
+        {
+          "label": "Related issue #6279",
+          "url": "https://github.com/docling-project/docling/issues/6279"
+        }
+      ]
+    }
   }
 ]
