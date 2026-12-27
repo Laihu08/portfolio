@@ -2394,5 +2394,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "T3 Code",
+    "repoUrl": "https://github.com/pingdotgg/t3code",
+    "stars": 114223,
+    "logo": "https://raw.githubusercontent.com/pingdotgg/t3code/main/assets/prod/logo.svg",
+    "banner": "https://raw.githubusercontent.com/pingdotgg/t3code/main/apps/marketing/src/assets/social-card.webp",
+    "bannerAlt": "T3 Code official social card",
+    "pr": 67382,
+    "label": "Stop repeated pull request syncing",
+    "diagramTitle": "Match the pull request before saving its link",
+    "flow": [
+      "Read the\noriginal link",
+      "Check the\nreported link",
+      "Keep the\nmatching link"
+    ],
+    "footNote": "A changed host address no longer triggers repeat reads",
+    "title": "Stopped repeated pull request reads for Forgejo hosts",
+    "summary": "I fixed a pull request sync loop that could repeatedly read the same Forgejo request when the server reported a different host address.",
+    "cvLine": "Validated host-reported pull request URLs against the original link before updating sync state, preventing repeated reads; verified with 25 passing tests and a failing regression test against the old code",
+    "skills": [
+      "TypeScript",
+      "Pull request sync",
+      "Regression testing",
+      "Vitest"
+    ],
+    "story": {
+      "title": "Keep Forgejo pull request syncing from repeating",
+      "lead": "A Forgejo server can report a pull request link with a different host address from the one used to connect to it. That difference made the sync lose track of a link it had already read.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "The server accepted a reported link whenever its pull request number matched. If the host address differed, the saved link no longer matched the original request, so the next sweep read it again."
+        },
+        {
+          "heading": "My fix",
+          "text": "I changed the server to save the reported link only when its host, repository and pull request number match the original link. I added a regression test for a reported link on another host."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The focused test suite passed all 25 tests. Restoring the old source made the new regression test fail, showing that it covers the repeat-read bug. Local lint could not run because of an oxlint plugin configuration error."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #67382",
+          "url": "https://github.com/pingdotgg/t3code/pull/67382"
+        },
+        {
+          "label": "Related issue #67372",
+          "url": "https://github.com/pingdotgg/t3code/issues/67372"
+        }
+      ]
+    }
   }
 ]
