@@ -2448,5 +2448,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "Agent Skills",
+    "repoUrl": "https://github.com/addyosmani/agent-skills",
+    "stars": 127183,
+    "logo": "https://github.com/addyosmani.png",
+    "banner": "https://addyosmani.com/assets/images/addys-agent-skills.jpg",
+    "bannerAlt": "Agent Skills project image linked from the repository README",
+    "pr": 940,
+    "label": "Help the skill finder understand plurals",
+    "diagramTitle": "Match plural abbreviations to the right skill",
+    "flow": [
+      "Read a request\nwith PRs",
+      "Match PRs\nto PR",
+      "Find the\nright skill"
+    ],
+    "footNote": "Short plural forms now match",
+    "title": "Helped the skill finder understand plural abbreviations",
+    "summary": "I fixed the skill finder so requests mentioning PRs, UIs or DBs can match skills that use the singular terms.",
+    "cvLine": "Added plural acronym aliases to a Node.js skill routing evaluator so requests match singular skill terms; validated with 152 passing tests and 171 evaluation checks",
+    "skills": [
+      "JavaScript",
+      "Node.js",
+      "Text matching",
+      "Automated testing"
+    ],
+    "story": {
+      "title": "Find the right skill when a request uses plurals",
+      "lead": "The skill finder could overlook a relevant skill when someone used a short plural abbreviation in a request.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "Short forms such as PRs, UIs and DBs were not matched to PR, UI and DB. A request to clean up stale PRs ranked the relevant Git workflow skill third."
+        },
+        {
+          "heading": "My fix",
+          "text": "I added three explicit mappings before the evaluator shortens words, plus tests for each abbreviation and a real stale PRs request."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The stale PRs request now ranks the Git workflow skill first. All 152 runner tests passed, and the full evaluation passed 171 checks with every positive prompt ranked first."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #940",
+          "url": "https://github.com/addyosmani/agent-skills/pull/940"
+        },
+        {
+          "label": "Related issue #939",
+          "url": "https://github.com/addyosmani/agent-skills/issues/939"
+        }
+      ]
+    }
   }
 ]
