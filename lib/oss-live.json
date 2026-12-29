@@ -1,42 +1,42 @@
 {
-  "updatedAt": "2026-12-28T23:05:22+00:00",
-  "total": 47,
-  "githubContributions": 1223,
+  "updatedAt": "2026-12-29T04:03:19+00:00",
+  "total": 46,
+  "githubContributions": 1226,
   "items": {
     "https://github.com/DeusData/codebase-memory-mcp#3553": {
-      "stars": 50441,
+      "stars": 50445,
       "status": "merged"
     },
     "https://github.com/DeusData/codebase-memory-mcp#3584": {
-      "stars": 50441,
+      "stars": 50445,
       "status": "merged"
     },
     "https://github.com/EKKOLearnAI/ekko-studio#3867": {
-      "stars": 12162,
+      "stars": 12164,
       "status": "merged"
     },
     "https://github.com/EKKOLearnAI/ekko-studio#3878": {
-      "stars": 12162,
+      "stars": 12164,
       "status": "merged"
     },
     "https://github.com/HKUDS/DeepTutor#2857": {
-      "stars": 69684,
+      "stars": 69731,
       "status": "merged"
     },
     "https://github.com/HKUDS/DeepTutor#3376": {
-      "stars": 69684,
+      "stars": 69731,
       "status": "merged"
     },
     "https://github.com/KnowifyLab/Understand-Anything#894": {
-      "stars": 98095,
+      "stars": 98116,
       "status": "open"
     },
     "https://github.com/MemPalace/mempalace#3174": {
-      "stars": 61179,
+      "stars": 61181,
       "status": "merged"
     },
     "https://github.com/MemPalace/mempalace#3218": {
-      "stars": 61179,
+      "stars": 61181,
       "status": "open"
     },
     "https://github.com/NVIDIA-NeMo/Gym#7376": {
@@ -44,11 +44,11 @@
       "status": "open"
     },
     "https://github.com/OpenMontageInc/OpenMontage#979": {
-      "stars": 91648,
+      "stars": 91700,
       "status": "merged"
     },
     "https://github.com/Q00/ouroboros#2818": {
-      "stars": 6466,
+      "stars": 6467,
       "status": "merged"
     },
     "https://github.com/RunanywhereAI/runanywhere-sdks#1347": {
@@ -56,83 +56,83 @@
       "status": "open"
     },
     "https://github.com/addyosmani/agent-skills#940": {
-      "stars": 127183,
+      "stars": 127231,
       "status": "open"
     },
     "https://github.com/affaan-m/ECC#3870": {
-      "stars": 331023,
+      "stars": 331165,
       "status": "merged"
     },
     "https://github.com/algorithmicsuperintelligence/openevolve#616": {
-      "stars": 8146,
+      "stars": 8147,
       "status": "merged"
     },
     "https://github.com/algorithmicsuperintelligence/openevolve#678": {
-      "stars": 8146,
+      "stars": 8147,
       "status": "closed"
     },
     "https://github.com/anthropics/claude-plugins-official#7387": {
-      "stars": 50851,
+      "stars": 50868,
       "status": "open"
     },
     "https://github.com/career-ops-hq/career-ops#10002": {
-      "stars": 91336,
+      "stars": 91388,
       "status": "merged"
     },
     "https://github.com/confident-ai/deepeval#4037": {
-      "stars": 20531,
+      "stars": 20532,
       "status": "open"
     },
     "https://github.com/coreyhaines31/marketingskills#1224": {
-      "stars": 69083,
+      "stars": 69134,
       "status": "open"
     },
     "https://github.com/coreyhaines31/marketingskills#1252": {
-      "stars": 69083,
+      "stars": 69134,
       "status": "open"
     },
     "https://github.com/docling-project/docling#6285": {
-      "stars": 72544,
+      "stars": 72550,
       "status": "open"
     },
     "https://github.com/headroomlabs-ai/headroom#4626": {
-      "stars": 82709,
+      "stars": 82716,
       "status": "merged"
     },
     "https://github.com/headroomlabs-ai/headroom#4751": {
-      "stars": 82709,
+      "stars": 82716,
       "status": "merged"
     },
     "https://github.com/headroomlabs-ai/headroom#4917": {
-      "stars": 82709,
+      "stars": 82716,
       "status": "merged"
     },
     "https://github.com/headroomlabs-ai/headroom#5070": {
-      "stars": 82709,
+      "stars": 82716,
       "status": "open"
     },
     "https://github.com/invoke-ai/InvokeAI#10264": {
-      "stars": 29517,
+      "stars": 29516,
       "status": "merged"
     },
     "https://github.com/invoke-ai/InvokeAI#10313": {
-      "stars": 29517,
+      "stars": 29516,
       "status": "merged"
     },
     "https://github.com/invoke-ai/InvokeAI#10392": {
-      "stars": 29517,
+      "stars": 29516,
       "status": "merged"
     },
     "https://github.com/invoke-ai/InvokeAI#10406": {
-      "stars": 29517,
+      "stars": 29516,
       "status": "merged"
     },
     "https://github.com/invoke-ai/InvokeAI#10469": {
-      "stars": 29517,
+      "stars": 29516,
       "status": "merged"
     },
     "https://github.com/invoke-ai/InvokeAI#10531": {
-      "stars": 29517,
+      "stars": 29516,
       "status": "open"
     },
     "https://github.com/jeeem/chunk-reload#181": {
@@ -140,20 +140,20 @@
       "status": "merged"
     },
     "https://github.com/kornia/kornia#6903": {
-      "stars": 12590,
+      "stars": 12591,
       "status": "merged"
     },
     "https://github.com/mudler/LocalAI#13887": {
-      "stars": 51204,
+      "stars": 51209,
       "status": "closed"
     },
     "https://github.com/mudler/LocalAI#14014": {
-      "stars": 51204,
+      "stars": 51209,
       "status": "closed"
     },
     "https://github.com/mudler/LocalAI#14128": {
-      "stars": 51204,
-      "status": "open"
+      "stars": 51209,
+      "status": "closed"
     },
     "https://github.com/okou-ai/okou#56150": {
       "stars": 1172,
@@ -168,27 +168,27 @@
       "status": "open"
     },
     "https://github.com/opensandbox-group/OpenSandbox#2559": {
-      "stars": 18677,
+      "stars": 18680,
       "status": "merged"
     },
     "https://github.com/paperclipai/paperclip#18580": {
-      "stars": 125016,
+      "stars": 125052,
       "status": "closed"
     },
     "https://github.com/paperclipai/paperclip#18589": {
-      "stars": 125016,
+      "stars": 125052,
       "status": "open"
     },
     "https://github.com/paperclipai/paperclip#19420": {
-      "stars": 125016,
+      "stars": 125052,
       "status": "open"
     },
     "https://github.com/pingdotgg/t3code#67382": {
-      "stars": 115512,
+      "stars": 115779,
       "status": "merged"
     },
     "https://github.com/roboflow/supervision#3033": {
-      "stars": 52348,
+      "stars": 52350,
       "status": "merged"
     },
     "https://github.com/searchwork/nwt-reading#255": {
@@ -196,19 +196,19 @@
       "status": "open"
     },
     "https://github.com/stablyai/orca#74509": {
-      "stars": 219901,
+      "stars": 220646,
       "status": "open"
     },
     "https://github.com/usestrix/strix#1648": {
-      "stars": 83010,
+      "stars": 83053,
       "status": "open"
     },
     "https://github.com/vercel-labs/agent-browser#3000": {
-      "stars": 56986,
+      "stars": 56999,
       "status": "open"
     },
     "https://github.com/wshobson/agents#823": {
-      "stars": 44215,
+      "stars": 44227,
       "status": "merged"
     }
   }
