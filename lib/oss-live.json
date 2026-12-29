@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-29T23:16:21+00:00",
-  "total": 46,
-  "githubContributions": 1245,
+  "updatedAt": "2026-12-29T23:18:34+00:00",
+  "total": 47,
+  "githubContributions": 1246,
   "items": {
     "https://github.com/DeusData/codebase-memory-mcp#3553": {
       "stars": 50475,
@@ -44,7 +44,7 @@
       "status": "open"
     },
     "https://github.com/OpenMontageInc/OpenMontage#979": {
-      "stars": 91894,
+      "stars": 91895,
       "status": "merged"
     },
     "https://github.com/Q00/ouroboros#2818": {
@@ -56,7 +56,7 @@
       "status": "open"
     },
     "https://github.com/addyosmani/agent-skills#940": {
-      "stars": 127420,
+      "stars": 127421,
       "status": "open"
     },
     "https://github.com/affaan-m/ECC#3870": {
@@ -78,6 +78,10 @@
     "https://github.com/career-ops-hq/career-ops#10002": {
       "stars": 91587,
       "status": "merged"
+    },
+    "https://github.com/career-ops-hq/career-ops#10549": {
+      "stars": 91587,
+      "status": "open"
     },
     "https://github.com/confident-ai/deepeval#4037": {
       "stars": 20542,
@@ -184,7 +188,7 @@
       "status": "open"
     },
     "https://github.com/pingdotgg/t3code#67382": {
-      "stars": 117041,
+      "stars": 117043,
       "status": "merged"
     },
     "https://github.com/roboflow/supervision#3033": {
@@ -196,11 +200,11 @@
       "status": "open"
     },
     "https://github.com/stablyai/orca#74509": {
-      "stars": 222880,
+      "stars": 222881,
       "status": "open"
     },
     "https://github.com/usestrix/strix#1648": {
-      "stars": 83256,
+      "stars": 83257,
       "status": "open"
     },
     "https://github.com/vercel-labs/agent-browser#3000": {

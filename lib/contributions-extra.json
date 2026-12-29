@@ -2502,5 +2502,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "career-ops",
+    "repoUrl": "https://github.com/career-ops-hq/career-ops",
+    "stars": 91587,
+    "logo": "https://raw.githubusercontent.com/career-ops-hq/career-ops/main/docs/wordmark-light.svg",
+    "banner": "https://raw.githubusercontent.com/career-ops-hq/career-ops/main/docs/how-it-works-light.svg",
+    "bannerAlt": "career-ops's official architecture flow",
+    "pr": 10549,
+    "label": "Save application kits safely",
+    "diagramTitle": "Ensure application kit follow-ups are written",
+    "flow": [
+      "Submit application\nkit",
+      "Verify status &\nfollow-up write",
+      "Save kit only\nwhen complete"
+    ],
+    "footNote": "Prevent incomplete kit saves",
+    "title": "Keep application kits unsaved when follow-up writes fail",
+    "summary": "I fixed the web application kit save handler to verify that follow-up notes are written before saving, allowing users to retry if a write fails.",
+    "cvLine": "Prevented silent data loss in application kit web handler by failing kit save on follow-up write error and supporting repair retries; verified with 29 unit tests",
+    "skills": [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Unit Testing"
+    ],
+    "story": {
+      "title": "Keep application kits unsaved when follow-up writes fail",
+      "lead": "When users saved an application kit, the system marked the kit as applied even if the follow-up note failed to write, leaving missing records with no option to retry.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "When saving an application kit, set-status wrote the tracking row first and then attempted to write the follow-up note. If writing the follow-up note failed, set-status still exited successfully and the web API saved the kit as applied, making it impossible to retry."
+        },
+        {
+          "heading": "My fix",
+          "text": "I updated the application kit API handler to read set-status's result output and fail the save if follow-up or status log writes fail, keeping the kit file unsaved while preserving the written tracking row so retrying automatically repairs missing files."
+        },
+        {
+          "heading": "The outcome",
+          "text": "Added unit tests verifying that failed follow-up writes keep the kit file unsaved and that retrying correctly repairs missing files; all 29 route unit tests pass."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #10549",
+          "url": "https://github.com/career-ops-hq/career-ops/pull/10549"
+        },
+        {
+          "label": "Related issue #10526",
+          "url": "https://github.com/career-ops-hq/career-ops/issues/10526"
+        }
+      ]
+    }
   }
 ]
