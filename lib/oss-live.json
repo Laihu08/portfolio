@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-29T23:18:34+00:00",
+  "updatedAt": "2026-12-29T23:22:29+00:00",
   "total": 47,
-  "githubContributions": 1246,
+  "githubContributions": 1248,
   "items": {
     "https://github.com/DeusData/codebase-memory-mcp#3553": {
-      "stars": 50475,
+      "stars": 50476,
       "status": "merged"
     },
     "https://github.com/DeusData/codebase-memory-mcp#3584": {
-      "stars": 50475,
+      "stars": 50476,
       "status": "merged"
     },
     "https://github.com/EKKOLearnAI/ekko-studio#3867": {
@@ -44,7 +44,7 @@
       "status": "open"
     },
     "https://github.com/OpenMontageInc/OpenMontage#979": {
-      "stars": 91895,
+      "stars": 91896,
       "status": "merged"
     },
     "https://github.com/Q00/ouroboros#2818": {
@@ -60,7 +60,7 @@
       "status": "open"
     },
     "https://github.com/affaan-m/ECC#3870": {
-      "stars": 331710,
+      "stars": 331712,
       "status": "merged"
     },
     "https://github.com/algorithmicsuperintelligence/openevolve#616": {
@@ -76,11 +76,11 @@
       "status": "open"
     },
     "https://github.com/career-ops-hq/career-ops#10002": {
-      "stars": 91587,
+      "stars": 91586,
       "status": "merged"
     },
     "https://github.com/career-ops-hq/career-ops#10549": {
-      "stars": 91587,
+      "stars": 91586,
       "status": "open"
     },
     "https://github.com/confident-ai/deepeval#4037": {
@@ -96,7 +96,7 @@
       "status": "open"
     },
     "https://github.com/docling-project/docling#6285": {
-      "stars": 72575,
+      "stars": 72576,
       "status": "open"
     },
     "https://github.com/headroomlabs-ai/headroom#4626": {
@@ -188,7 +188,7 @@
       "status": "open"
     },
     "https://github.com/pingdotgg/t3code#67382": {
-      "stars": 117043,
+      "stars": 117045,
       "status": "merged"
     },
     "https://github.com/roboflow/supervision#3033": {
@@ -200,11 +200,11 @@
       "status": "open"
     },
     "https://github.com/stablyai/orca#74509": {
-      "stars": 222881,
+      "stars": 222882,
       "status": "open"
     },
     "https://github.com/usestrix/strix#1648": {
-      "stars": 83257,
+      "stars": 83256,
       "status": "open"
     },
     "https://github.com/vercel-labs/agent-browser#3000": {
@@ -212,7 +212,7 @@
       "status": "open"
     },
     "https://github.com/wshobson/agents#823": {
-      "stars": 44259,
+      "stars": 44260,
       "status": "merged"
     }
   }
