@@ -2556,5 +2556,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "T3 Code",
+    "repoUrl": "https://github.com/pingdotgg/t3code",
+    "stars": 118400,
+    "logo": "https://raw.githubusercontent.com/pingdotgg/t3code/main/assets/prod/logo.svg",
+    "banner": "https://raw.githubusercontent.com/pingdotgg/t3code/main/apps/marketing/src/assets/social-card.webp",
+    "bannerAlt": "T3 Code official social card",
+    "pr": 69568,
+    "label": "Respect the phone's date region",
+    "diagramTitle": "Use the app language with the phone region",
+    "flow": [
+      "Read the\napp language",
+      "Keep the\nphone region",
+      "Format dates\nfor the region"
+    ],
+    "footNote": "Date order follows the region while words follow the app language",
+    "title": "Kept the phone's regional date order in T3 Code",
+    "summary": "I fixed date formatting so choosing an app language keeps the phone's regional date order.",
+    "cvLine": "Combined the selected app language with the device region for date formatting; validated with 9 passing tests and a regression check against the old code",
+    "skills": [
+      "TypeScript",
+      "Internationalization",
+      "Date formatting",
+      "Regression testing"
+    ],
+    "story": {
+      "title": "Keep the phone's regional date order",
+      "lead": "Choosing an app language could make dates use that language's default date order instead of the phone's region.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "With the app in English and the phone set to Finland, the app discarded the phone region when choosing how to show dates. The same happened when the phone language had no matching app translation."
+        },
+        {
+          "heading": "My fix",
+          "text": "I paired the chosen app language with the phone region for date formatting and added tests for a selected language and a fallback language."
+        },
+        {
+          "heading": "The outcome",
+          "text": "All 9 focused tests passed; 3 new cases failed against the old code. Format, lint and changed-file checks passed. The iOS Date Format setting itself was not tested on a phone."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #69568",
+          "url": "https://github.com/pingdotgg/t3code/pull/69568"
+        },
+        {
+          "label": "Related issue #69511",
+          "url": "https://github.com/pingdotgg/t3code/issues/69511"
+        }
+      ]
+    }
   }
 ]
