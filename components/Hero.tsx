@@ -34,11 +34,10 @@ export function Hero() {
               {'href' in stat && stat.href ? (
                 <a
                   href={stat.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(stat.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                   className="underline decoration-dotted underline-offset-4 group-hover:text-[var(--ink)] after:absolute after:inset-0"
                 >
-                  {stat.label}<span className="hidden sm:inline"> ↗</span>
+                  {stat.label}<span className="hidden sm:inline"> {stat.href.startsWith('#') ? '↓' : '↗'}</span>
                 </a>
               ) : (
                 stat.label

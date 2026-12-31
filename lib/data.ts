@@ -719,7 +719,7 @@ export const ABOUT_TAGS = ['Enterprise AI', 'Agentic AI', 'Technical leadership'
 // Shown under the name on the opening screen.
 export const HERO_STATS = [
   { value: 5, suffix: '+', label: 'Years of experience' },
-  { value: 2, suffix: '', label: 'Patent applications', icon: 'patent' as const },
+  { value: 2, suffix: '', label: 'Patent applications', icon: 'patent' as const, href: '#achievements' },
   {
     value: (ossLive as { githubContributions: number }).githubContributions,
     suffix: '',
