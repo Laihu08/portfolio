@@ -743,12 +743,12 @@ export interface AchievementEntry {
 export const ACHIEVEMENTS: AchievementEntry[] = [
   {
     title: 'Co-inventor on 2 patent inventions',
-    detail: 'Sitting-pressure detection (granted) and sitting-posture adjustment (pending) at Karma Medical Products',
+    detail: 'Sitting-pressure detection and sitting-posture adjustment at Karma Medical Products',
     logo: 'patent',
     links: [
-      { label: 'Taiwan · granted', href: 'https://patents.google.com/patent/TWI909827B/en' },
-      { label: 'Europe · pending', href: 'https://patents.google.com/patent/EP4775187A1/en' },
-      { label: 'China · pending', href: 'https://patents.google.com/patent/CN122070870A/en' },
+      { label: 'Taiwan', href: 'https://patents.google.com/patent/TWI909827B/en' },
+      { label: 'Europe', href: 'https://patents.google.com/patent/EP4775187A1/en' },
+      { label: 'China', href: 'https://patents.google.com/patent/CN122070870A/en' },
     ],
   },
   {
