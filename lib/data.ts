@@ -747,7 +747,7 @@ export const ACHIEVEMENTS: AchievementEntry[] = [
     logo: 'patent',
     links: [
       { label: 'Taiwan', href: 'https://patents.google.com/patent/TWI909827B/en' },
-      { label: 'Europe', href: 'https://patents.google.com/patent/EP4775187A1/en' },
+      { label: 'Europe', href: 'https://data.epo.org/publication-server/rest/v1.2/patents/EP4775187NWA1/document.pdf' },
       { label: 'China', href: 'https://patents.google.com/patent/CN122070870A/en' },
     ],
   },
