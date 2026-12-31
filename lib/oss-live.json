@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-31T05:52:58+00:00",
+  "updatedAt": "2026-12-31T05:56:31+00:00",
   "total": 48,
-  "githubContributions": 1278,
+  "githubContributions": 1281,
   "items": {
     "https://github.com/DeusData/codebase-memory-mcp#3553": {
       "stars": 50512,
@@ -28,7 +28,7 @@
       "status": "merged"
     },
     "https://github.com/KnowifyLab/Understand-Anything#894": {
-      "stars": 98463,
+      "stars": 98464,
       "status": "open"
     },
     "https://github.com/MemPalace/mempalace#3174": {
@@ -44,7 +44,7 @@
       "status": "open"
     },
     "https://github.com/OpenMontageInc/OpenMontage#979": {
-      "stars": 92125,
+      "stars": 92127,
       "status": "merged"
     },
     "https://github.com/Q00/ouroboros#2818": {
@@ -60,7 +60,7 @@
       "status": "merged"
     },
     "https://github.com/affaan-m/ECC#3870": {
-      "stars": 332355,
+      "stars": 332357,
       "status": "merged"
     },
     "https://github.com/algorithmicsuperintelligence/openevolve#616": {
@@ -72,7 +72,7 @@
       "status": "closed"
     },
     "https://github.com/anthropics/claude-plugins-official#7387": {
-      "stars": 51001,
+      "stars": 51002,
       "status": "open"
     },
     "https://github.com/career-ops-hq/career-ops#10002": {
@@ -88,11 +88,11 @@
       "status": "open"
     },
     "https://github.com/coreyhaines31/marketingskills#1224": {
-      "stars": 70099,
+      "stars": 70100,
       "status": "merged"
     },
     "https://github.com/coreyhaines31/marketingskills#1252": {
-      "stars": 70099,
+      "stars": 70100,
       "status": "open"
     },
     "https://github.com/docling-project/docling#6285": {
@@ -172,7 +172,7 @@
       "status": "open"
     },
     "https://github.com/opensandbox-group/OpenSandbox#2559": {
-      "stars": 18712,
+      "stars": 18713,
       "status": "merged"
     },
     "https://github.com/paperclipai/paperclip#18580": {
@@ -188,11 +188,11 @@
       "status": "open"
     },
     "https://github.com/pingdotgg/t3code#67382": {
-      "stars": 118697,
+      "stars": 118698,
       "status": "merged"
     },
     "https://github.com/pingdotgg/t3code#69568": {
-      "stars": 118697,
+      "stars": 118698,
       "status": "open"
     },
     "https://github.com/roboflow/supervision#3033": {
@@ -204,7 +204,7 @@
       "status": "open"
     },
     "https://github.com/stablyai/orca#74509": {
-      "stars": 226697,
+      "stars": 226709,
       "status": "open"
     },
     "https://github.com/usestrix/strix#1648": {
