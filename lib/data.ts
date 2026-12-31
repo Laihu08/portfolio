@@ -737,13 +737,19 @@ export interface AchievementEntry {
   title: string
   detail: string
   logo: string // image path under /public, or 'patent' for the inline icon
+  links?: { label: string; href: string }[]
 }
 
 export const ACHIEVEMENTS: AchievementEntry[] = [
   {
-    title: 'Co-inventor of two international patent applications',
-    detail: 'AI-driven sensor and assistive technology · US, Europe, Taiwan, India filings',
+    title: 'Co-inventor on 2 patent inventions',
+    detail: 'Sitting-pressure detection (granted) and sitting-posture adjustment (pending) at Karma Medical Products',
     logo: 'patent',
+    links: [
+      { label: 'Taiwan · granted', href: 'https://patents.google.com/patent/TWI909827B/en' },
+      { label: 'Europe · pending', href: 'https://patents.google.com/patent/EP4775187A1/en' },
+      { label: 'China · pending', href: 'https://patents.google.com/patent/CN122070870A/en' },
+    ],
   },
   {
     title: '2025 Taiwan Excellence Award',

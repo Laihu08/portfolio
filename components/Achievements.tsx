@@ -32,6 +32,15 @@ export function Achievements() {
               <Logo logo={item.logo} title={item.title} />
               <p className="mt-5 text-[15px] font-normal leading-snug">{item.title}</p>
               <p className="mt-auto pt-4 text-xs text-[var(--mute)]">{item.detail}</p>
+              {item.links && (
+                <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 pt-3 text-xs">
+                  {item.links.map((l) => (
+                    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:no-underline">
+                      {l.label}
+                    </a>
+                  ))}
+                </p>
+              )}
             </article>
           </Reveal>
         ))}
