@@ -2664,5 +2664,60 @@
         }
       ]
     }
+  },
+  {
+    "repo": "Codebase Memory MCP",
+    "repoUrl": "https://github.com/DeusData/codebase-memory-mcp",
+    "stars": 50540,
+    "logo": "https://github.com/DeusData.png",
+    "banner": "https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/docs/images/lens-architecture.png",
+    "bannerAlt": "Official CBM Lens architecture view from the repository",
+    "pr": 3783,
+    "label": "Link C# null-conditional calls in the code graph",
+    "diagramTitle": "Follow a C# call through ?.",
+    "flow": [
+      "Call a method\nwith ?.",
+      "Find the method\nname",
+      "Link the\ncall"
+    ],
+    "footNote": "node?.Run() now links to Run like node.Run() does",
+    "title": "Fixed missing C# call links for null-conditional calls",
+    "summary": "I fixed a case where a C# call written with ?. was not linked to the method it calls.",
+    "cvLine": "Extracted callees from C# null-conditional invocations, including chained access, so these calls produce call edges; added extraction and pipeline regression tests that failed before the fix and pass after it, with 1001 extraction and pipeline tests passing",
+    "skills": [
+      "C",
+      "C#",
+      "Tree-sitter",
+      "Static analysis",
+      "Regression testing"
+    ],
+    "story": {
+      "title": "Link C# calls written with ?.",
+      "lead": "In C#, a call like node?.Run() means call Run only if node exists. The code graph did not link it to the Run method.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "A plain node.Run() call was linked to its method, but node?.Run() and node?.Next?.Run() were not. Only one of four calls in the issue's example was recognised, so the graph missed real relationships."
+        },
+        {
+          "heading": "My fix",
+          "text": "I made the call extractor read the method name from the null-conditional form of a C# call. I added a test that failed before the fix and a second test that checks all four call links."
+        },
+        {
+          "heading": "The outcome",
+          "text": "All four calls in the example now link to Run. The extraction and pipeline test suites passed (1001 tests). The full run still has 24 failures in unrelated command-line tests, and repository-wide lint reports problems in code I did not change."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #3783",
+          "url": "https://github.com/DeusData/codebase-memory-mcp/pull/3783"
+        },
+        {
+          "label": "Related issue #3776",
+          "url": "https://github.com/DeusData/codebase-memory-mcp/issues/3776"
+        }
+      ]
+    }
   }
 ]
