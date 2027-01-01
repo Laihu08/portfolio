@@ -2610,5 +2610,59 @@
         }
       ]
     }
+  },
+  {
+    "repo": "Hermes Agent",
+    "repoUrl": "https://github.com/NousResearch/hermes-agent",
+    "stars": 278586,
+    "logo": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/assets/icon-master.svg",
+    "banner": "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/assets/banner.png",
+    "bannerAlt": "Hermes Agent banner from the project repository",
+    "pr": 181244,
+    "label": "Stop a helper from hanging on close",
+    "diagramTitle": "Close the helper without waiting on leftovers",
+    "flow": [
+      "Helper exits,\nchild keeps pipes",
+      "Each output pipe\ncloses itself",
+      "Close returns\nat once"
+    ],
+    "footNote": "Closing no longer waits for leftover processes",
+    "title": "Stopped the slash command helper from hanging when it closes",
+    "summary": "I fixed a case where closing the slash command helper could wait for a leftover process, so it now returns right away.",
+    "cvLine": "Moved output-pipe shutdown of a Python slash-command worker into its reader threads so close() no longer blocks on pipes held by surviving child processes; added a live regression test that failed before and passes after, with 4,072 passing tests across the gateway suite",
+    "skills": [
+      "Python",
+      "Concurrency",
+      "Process management",
+      "Regression testing"
+    ],
+    "story": {
+      "title": "Close the helper without waiting on leftover processes",
+      "lead": "Closing the slash command helper could stall when a process it had started kept running after the helper itself exited.",
+      "steps": [
+        {
+          "heading": "The problem",
+          "text": "A leftover child process kept the helper's output pipes open, so closing them from the main thread blocked until that child finished. The reporter measured a close time of about 2.9 seconds instead of 1.1."
+        },
+        {
+          "heading": "My fix",
+          "text": "Each reader thread now closes its own pipe once it reaches the end of the stream, while close() only stops the worker group and closes the input pipe. I added a test that starts a child holding both pipes and checks that close() returns quickly."
+        },
+        {
+          "heading": "The outcome",
+          "text": "The new test fails on the original code with a timeout and passes with the fix. The slash worker tests pass, the wider gateway suite passed 4,072 tests in review, and the project's lint and code-health checks pass."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read PR #181244",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/181244"
+        },
+        {
+          "label": "Related issue #181208",
+          "url": "https://github.com/NousResearch/hermes-agent/issues/181208"
+        }
+      ]
+    }
   }
 ]
